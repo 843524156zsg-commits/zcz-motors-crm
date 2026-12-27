@@ -1,0 +1,2 @@
+sku,brand,model,year,trim,km,unit,steering,condition,location,status,verified,visible
+DEMO-01,虚构品牌,示例SUV,2023,演示配置,26000,km,右舵,演示数据尚未核验,演示仓库,待核实,,"brand,model,year,steering"

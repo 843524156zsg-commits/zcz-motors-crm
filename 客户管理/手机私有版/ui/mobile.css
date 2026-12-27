@@ -1,0 +1,126 @@
+html{-webkit-text-size-adjust:100%}
+.syncbar{background:#fff;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:7px 25px;border-bottom:1px solid var(--line)}
+.syncbar b{font-size:12px;color:var(--green);background:var(--tint);padding:2px 9px;border-radius:12px}
+#sync{display:inline;color:#516975}#refresh{display:flex}
+.quick{display:flex;position:relative;overflow:auto;overscroll-behavior-inline:contain;gap:6px;padding-bottom:12px;scrollbar-width:none}
+.quick::-webkit-scrollbar{display:none}
+.quick button{font-size:14px;border-radius:18px;white-space:nowrap;flex-shrink:0;padding:7px 12px}
+.quick b{font-weight:500;font-size:13px}.quick button.active{background:#116456;color:#fff;border-color:#116456}
+#detail .thread{padding-bottom:calc(18px + env(safe-area-inset-bottom))}
+.heading>div:first-child,.listbar>.line{min-width:0;overflow-wrap:anywhere}
+#me button{width:35px;height:35px}
+.help p{font-size:15px;line-height:1.7;margin-bottom:15px}
+@media(max-width:860px){
+ header{padding-top:env(safe-area-inset-top);height:calc(56px + env(safe-area-inset-top))}
+ #menu,#refresh,.dhead .btns button{width:38px;height:38px}
+ .finder input,#detail .drawer-tools input{font-size:16px}
+ .syncbar{padding:4px 13px 8px}
+ #detail .drawer-tools select{font-size:14px;padding:5px;min-height:36px}
+ #detail .drawer-tools .iconbtn{height:36px;width:32px}
+ .heading small,.listrow .edge small,.metric small,.msg .meta,#detail .notehead,.day{font-size:12px}
+ .metric small{white-space:normal;line-height:1.45}
+ .metric span,.tray button,.listrow .issue,.listbar select,.listbar button,.filters select,#detail .next{font-size:14px}
+ .listrow .model{font-size:15px}.listrow .pill{font-size:12px}.who b{font-size:16px}
+ .listrow,.listhead{grid-template-columns:75px minmax(0,1fr) 73px}
+ .listrow>.ico,.listhead>:last-child{display:none}
+ .wide #detail{padding-top:env(safe-area-inset-top)}
+ .wide .bubble,.wide .foreign,.record p,.facts,.msg.note .bubble{font-size:16px}
+ .wide .bubble summary{font-size:13px}.wide .msg .meta{color:#526a77}
+ #detail .dhead{padding:10px 12px 8px}#detail .dhead .next{margin-top:8px}
+ .tray button,.tree button,.pager button,.listbar button,.listbar select{min-height:38px}
+ aside{width:min(290px,86vw);padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ nav button,.tree button{font-size:15px}
+ .tabs{overflow-x:auto;scrollbar-width:none;gap:14px}.tabs button{font-size:14px;flex-shrink:0}
+ .listbar{flex-wrap:wrap}#detail .tabs{justify-content:space-between}.pager{flex-wrap:wrap}
+}
+@media(max-width:363px){#detail .tabs{gap:8px;padding-inline:9px}.tabs button{font-size:13px}.listrow,.listhead{grid-template-columns:68px minmax(0,1fr) 70px}.syncbar{padding-inline:9px}.quick button{padding-inline:9px}}
+/* Home screen and compact navigation */
+#dock{display:none}
+.syncbar{justify-content:flex-start;flex-wrap:wrap;gap:5px 8px}
+.syncbar b,#sync,#install{font-size:12px;white-space:nowrap}
+#sync.warn,.syncTime.warn{color:#aa462d}
+#install{border:0;padding:5px 3px;background:transparent;display:inline-flex;gap:4px;align-items:center;margin-left:auto;color:#12695c;font-weight:600}
+#install[hidden]{display:none}
+@media(display-mode:standalone){#install{display:none}}
+.syncTime{display:none}
+.wide .syncTime{display:block;white-space:nowrap;color:#5d7078;font-size:11px;margin-left:auto}
+.wide .context-line{display:flex;gap:8px;align-items:baseline}
+.wide .context-line .caption{min-width:0}
+.launch{max-width:420px;margin:0 auto}
+.launch .appTitle{display:flex;align-items:center;gap:12px}
+.launch img{border-radius:13px;width:50px;height:50px}
+.launch>h3{margin:18px 0 6px;color:#175e53;font-size:15px}
+.launch ol{padding-left:23px;font-size:15px;line-height:1.65;margin-block:6px 14px}
+.launch li{padding-left:3px;margin:10px 0}.launch li::marker{color:#116456;font-weight:700}
+.launch p{color:#586f7a;font-size:13px;line-height:1.6}
+@media screen and (max-width:860px){
+ :root{--dockH:calc(62px + env(safe-area-inset-bottom,0px))}
+ .workspace{padding-bottom:var(--dockH)}
+ .syncbar{padding:2px 10px 6px}
+ #sync{font-size:11px}
+ #menu,#refresh,.dhead .btns button{width:40px;height:40px}
+ body:not(.wide):not(.menuOpen) #dock:not(:empty){display:grid}
+ #dock{position:fixed;inset:auto 0 0;z-index:7;height:var(--dockH);padding:4px max(env(safe-area-inset-right),7px) calc(4px + env(safe-area-inset-bottom)) max(env(safe-area-inset-left),7px);grid-template-columns:repeat(5,minmax(0,1fr));background:rgba(253,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -6px 22px rgba(11,40,43,.04)}
+ #dock button{display:flex;align-items:center;flex-direction:column;justify-content:center;color:#536974;background:none;font-size:12px;gap:3px;font-weight:500;border:0;padding:3px;border-radius:12px;touch-action:manipulation}
+ #dock button[aria-current=page]{font-weight:650;background:#e4f5ef;color:#106251}
+ #dock .ico{height:21px;width:21px}
+ body:not(.wide) #toast{bottom:calc(12px + var(--dockH))}
+ .wide #detail{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);height:100dvh}
+ .finder input,#detail .drawer-tools input,#detail .drawer-tools select,.listbar select,.filters select{font-size:16px}
+ .tabs button{min-height:42px}
+}
+@media screen and (max-width:360px){.syncbar{gap:4px}.syncbar b{font-size:11px;padding-inline:5px}#install{font-size:11px}.syncTime{font-size:10px}#install svg{display:none}}
+@media screen and (orientation:landscape) and (max-height:550px){.workspace{padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}.wide .context-line{display:none}}
+/* The conversation opens in Chinese. Internal notes have a separate, non-chat layout. */
+#detail .case-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-inline:9px;gap:4px}
+#detail .case-tabs button{justify-content:center;padding-inline:0}
+#detail .coverage{display:flex;gap:7px;align-items:center;justify-content:space-between;line-height:1.45}
+#detail .coverage small{display:block;color:#6c7d82;font-size:11px}
+#chatStats{font-weight:600;color:#435f65}
+.view-mode{display:inline-flex;flex:none;background:#edf3f4;border-radius:10px;padding:3px}
+.view-mode button{padding:6px 10px;color:#49646f;border:0;font-size:13px;min-height:33px;background:transparent}
+.view-mode button[aria-pressed=true]{color:#125d50;font-weight:650;box-shadow:0 1px 4px #172e3f19;background:white}
+.bubble .cn+.foreign{border-top:1px solid #193e401c;margin-top:7px;padding-top:7px}
+#detail .bubble .no-original,.summary-page .excerpt{font-size:12px;color:#835218}
+#detail .summary-page{padding:15px 0;gap:11px}
+#detail .summary-page .record h3{font-size:14px;color:#385966}
+#detail .summary-page .foreign{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+#detail .summary-page .record summary{font-size:13px;padding-block:3px}
+#detail .drawer-tools select{min-width:85px;width:92px}
+#detail .drawer-tools input{min-width:0;text-overflow:ellipsis}
+@media(max-width:360px){#detail .coverage{padding-inline:9px}#detail .coverage small{font-size:10px}.view-mode button{padding-inline:8px}}
+@media(max-height:550px){.wide #detail .coverage{display:flex;padding-block:2px}.wide #detail .coverage small{font-size:10px}.wide #detail .view-mode button{min-height:27px;padding:3px 8px}.wide #detail .case-tabs,.wide #detail .case-tabs button{min-height:32px}}
+/* 完整号码是当前联系人标识。保留代号，以区分同尾号档案。 */
+.contactNumber{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0;user-select:text}
+.contactCode,.listrow .who .contactCode,#aqOverview .contactCode,.feedPerson b .contactCode{display:inline-block;margin:0 0 0 .5em;color:#59717a;font-weight:450;font-size:12px;white-space:nowrap;letter-spacing:0}
+.listrow,.listhead{grid-template-columns:166px minmax(0,1fr) 88px 15px;gap:8px}
+.listrow .who b{font-size:14px;min-width:0}
+.listrow .who .contactCode{display:block;margin-left:0}
+.listrow .who{align-items:flex-start}
+.listrow .who .priority{margin-top:1px;flex:none}
+.dhead h2{overflow-wrap:anywhere}
+.dhead>.bar{flex-wrap:wrap;gap:4px}
+.dhead>.bar>.btns{margin-left:auto}
+.dhead>.bar>.line,.dhead .line,.fmCard .fmMeta{flex-wrap:wrap}
+.fmCard .fmMeta{row-gap:3px}
+.fmCard .fmMeta span.clip{flex:1 1 4em}
+.aqWho .contactNumber,.lane .contactNumber{font-size:14px}
+@media(max-width:1120px){
+ .listrow,.listhead{grid-template-columns:153px minmax(0,1fr) 76px 12px;gap:5px}
+ .listrow .who b{font-size:13px}
+}
+@media(max-width:640px),(min-width:861px) and (max-width:990px){
+ .listhead{display:none}
+ .listrow{grid-template-columns:minmax(0,1fr) 87px;gap:5px 10px;padding:12px}
+ .listrow>.ico{display:none}
+ .listrow>div:first-child{grid-row:1;grid-column:1}
+ .listrow>div:nth-child(2){grid-row:2;grid-column:1/-1}
+ .listrow>.edge{grid-column:2;grid-row:1}
+ .listrow .who{align-items:center;gap:5px;flex-wrap:wrap}
+ .listrow .who .contactCode{display:inline-block;margin-left:.5em}
+ .listrow .who b,.dhead .contactNumber{font-size:15px}
+}
+@media(max-width:480px){
+ .dhead .contactCode{display:block;margin-left:0}
+ .dhead h2{font-size:15px}
+}

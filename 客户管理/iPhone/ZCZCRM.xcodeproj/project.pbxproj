@@ -1,0 +1,44 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1; classes = {}; objectVersion = 56;
+ objects = {
+  000000000000000000000001 = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = YES; LastUpgradeCheck = 1600; }; buildConfigurationList = 00000000000000000000000A; compatibilityVersion = "Xcode 14.0"; developmentRegion = "zh-Hans"; knownRegions = ("zh-Hans",Base,en,); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000004; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000000005,);};
+  000000000000000000000002 = {isa = PBXGroup; children = (000000000000000000000003,000000000000000000000004,); sourceTree = "<group>";};
+  000000000000000000000003 = {isa = PBXGroup; children = (000000000000000000000064,000000000000000000000065,000000000000000000000066,000000000000000000000067,000000000000000000000068,000000000000000000000069,00000000000000000000006A,00000000000000000000006B,00000000000000000000006C,00000000000000000000006D,00000000000000000000006E,); path = ZCZCRM; sourceTree = "<group>";};
+  000000000000000000000004 = {isa = PBXGroup; children = (000000000000000000000006,); name = Products; sourceTree = "<group>";};
+  000000000000000000000005 = {isa = PBXNativeTarget; buildConfigurationList = 00000000000000000000000B; buildPhases = (000000000000000000000007,000000000000000000000008,000000000000000000000009,); buildRules = (); dependencies = (); name = ZCZCRM; productName = ZCZCRM; productReference = 000000000000000000000006; productType = "com.apple.product-type.application";};
+  000000000000000000000006 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZCZCRM.app; sourceTree = BUILT_PRODUCTS_DIR;};
+  000000000000000000000007 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (0000000000000000000000C8,0000000000000000000000C9,0000000000000000000000CA,0000000000000000000000CB,0000000000000000000000CC,0000000000000000000000CD,0000000000000000000000CF,0000000000000000000000D0,0000000000000000000000D1,0000000000000000000000D2,); runOnlyForDeploymentPostprocessing = 0;};
+  000000000000000000000008 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0;};
+  000000000000000000000009 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (0000000000000000000000CE,); runOnlyForDeploymentPostprocessing = 0;};
+  00000000000000000000000A = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000C,00000000000000000000000D,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  00000000000000000000000B = {isa = XCConfigurationList; buildConfigurations = (00000000000000000000000E,00000000000000000000000F,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release;};
+  00000000000000000000000C = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_TREAT_WARNINGS_AS_ERRORS = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES;SWIFT_OPTIMIZATION_LEVEL = "-Onone"; ONLY_ACTIVE_ARCH = YES; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; }; name = Debug;};
+  00000000000000000000000D = {isa = XCBuildConfiguration; buildSettings = { CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; IPHONEOS_DEPLOYMENT_TARGET = 17.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; SWIFT_TREAT_WARNINGS_AS_ERRORS = YES; ENABLE_USER_SCRIPT_SANDBOXING = YES;SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; VALIDATE_PRODUCT = YES; }; name = Release;};
+  00000000000000000000000E = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = invalid.example.ZCZCRM; PRODUCT_NAME = ZCZCRM; CURRENT_PROJECT_VERSION = 23; MARKETING_VERSION = 1.0.22; INFOPLIST_KEY_NSMicrophoneUsageDescription = "将您说的中文在本机转成文字，点结束并提交后按客户语言代回。录音不会上传。"; CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "ZCZ CRM"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; name = Debug;};
+  00000000000000000000000F = {isa = XCBuildConfiguration; buildSettings = { PRODUCT_BUNDLE_IDENTIFIER = invalid.example.ZCZCRM; PRODUCT_NAME = ZCZCRM; CURRENT_PROJECT_VERSION = 23; MARKETING_VERSION = 1.0.22; INFOPLIST_KEY_NSMicrophoneUsageDescription = "将您说的中文在本机转成文字，点结束并提交后按客户语言代回。录音不会上传。"; CODE_SIGNING_ALLOWED = NO; CODE_SIGNING_REQUIRED = NO; GENERATE_INFOPLIST_FILE = YES; INFOPLIST_KEY_CFBundleDisplayName = "ZCZ CRM"; INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.business"; INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES; INFOPLIST_KEY_UILaunchScreen_Generation = YES; INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator"; SUPPORTS_MACCATALYST = NO; ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; }; name = Release;};
+  000000000000000000000064 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Actions.swift; sourceTree = "<group>";};
+  000000000000000000000065 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClientDetail.swift; sourceTree = "<group>";};
+  000000000000000000000066 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Forms.swift; sourceTree = "<group>";};
+  000000000000000000000067 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>";};
+  000000000000000000000068 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Store.swift; sourceTree = "<group>";};
+  000000000000000000000069 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZCZCRMApp.swift; sourceTree = "<group>";};
+  00000000000000000000006A = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>";};
+  00000000000000000000006B = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Demands.swift; sourceTree = "<group>";};
+  00000000000000000000006C = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReplyPicker.swift; sourceTree = "<group>";};
+  0000000000000000000000D0 = {isa = PBXBuildFile; fileRef = 00000000000000000000006C;};
+  00000000000000000000006E = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryMedia.swift; sourceTree = "<group>";};
+  0000000000000000000000D2 = {isa = PBXBuildFile; fileRef = 00000000000000000000006E;};
+  00000000000000000000006D = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceReply.swift; sourceTree = "<group>";};
+  0000000000000000000000D1 = {isa = PBXBuildFile; fileRef = 00000000000000000000006D;};
+  0000000000000000000000C8 = {isa = PBXBuildFile; fileRef = 000000000000000000000064;};
+  0000000000000000000000C9 = {isa = PBXBuildFile; fileRef = 000000000000000000000065;};
+  0000000000000000000000CA = {isa = PBXBuildFile; fileRef = 000000000000000000000066;};
+  0000000000000000000000CB = {isa = PBXBuildFile; fileRef = 000000000000000000000067;};
+  0000000000000000000000CC = {isa = PBXBuildFile; fileRef = 000000000000000000000068;};
+  0000000000000000000000CD = {isa = PBXBuildFile; fileRef = 000000000000000000000069;};
+  0000000000000000000000CF = {isa = PBXBuildFile; fileRef = 00000000000000000000006B;};
+  0000000000000000000000CE = {isa = PBXBuildFile; fileRef = 00000000000000000000006A;};
+ };
+ rootObject = 000000000000000000000001;
+}

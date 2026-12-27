@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'; script-src 'sha256-gLwBmnJUoi1TrJYPYKTUfAOdnFOsuwDhqjYNTDd9uSI='; style-src 'sha256-WVZslmuEC1ONEEoJiT8iAynhyEqkNAkQx2YR2xVAYHs='">
+<title>WhatsApp 收件 · ZCZ Motors</title>
+<style>
+:root{color-scheme:light;--ink:#142e32;--sub:#506a70;--edge:#d9e5e4;--brand:#006855;--pale:#e1f5ed;--warn:#92520b;--amber:#fff2d9}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#f3f7f7;color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+main{width:min(932px,92%);margin:0 auto;padding:30px 0 40px}
+header,.head,.status,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{margin:0 2px 25px}
+.brand{display:flex;align-items:center;gap:10px;font-size:14px;letter-spacing:.4px}
+.brand b{font-size:21px;letter-spacing:-1px;color:var(--brand);font-weight:900;font-style:italic}
+.local{display:inline-flex;align-items:center;gap:5px;color:var(--sub);font-size:13px}
+svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+section{background:white;border:1px solid var(--edge);border-radius:19px;padding:24px;box-shadow:0 3px 12px #16323a04}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(24px,3vw,30px);line-height:1.3;letter-spacing:-.8px}
+h2{font-size:18px;line-height:1.45}
+p,dt,small,footer{color:var(--sub)}
+p{margin-top:7px;font-size:14px}
+small,footer{font-size:13px}
+.head p{font-size:15px;margin-top:5px}
+.pill{padding:5px 12px;display:inline-flex;align-items:center;gap:8px;background:#ecf1f2;color:var(--sub);border-radius:30px;font-size:14px;font-weight:600}
+.pill::before{content:"";height:8px;width:8px;border-radius:50%;background:currentColor}
+[data-tone="ok"]{color:var(--brand)}
+[data-tone="wait"]{color:var(--warn)}
+.pill[data-tone="ok"]{background:var(--pale)}
+.pill[data-tone="wait"]{background:var(--amber)}
+.steps,.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:24px;padding-top:20px;border-top:1px solid var(--edge)}
+.steps div{padding:0 20px;border-left:1px solid var(--edge)}
+.steps div:first-child{border:0;padding-left:0}
+.steps div:last-child{padding-right:0}
+dt{font-size:14px}
+dd{font-size:19px;font-weight:650;margin:3px 0;line-height:1.45}
+#warning{border-radius:10px;margin-top:16px;padding:11px 14px;color:#773900;background:var(--amber)}
+.panels{display:grid;grid-template-columns:1.15fr 1fr;gap:16px;margin-top:16px;align-items:start}
+a{color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+label{display:block;margin:16px 0 5px;font-weight:600;font-size:14px}
+input,button{font:inherit;border:1px solid #bacdcc;border-radius:10px;padding:11px 13px;width:100%;font-size:16px;min-height:47px}
+button{margin:12px 0 9px;background:var(--brand);color:white;border-color:transparent;font-weight:600;cursor:pointer;transition:background .15s}
+button:enabled:hover{background:#005345}
+button:disabled{background:#e4edeb;color:var(--sub);cursor:default}
+:focus-visible{outline:3px solid #00856a66;outline-offset:3px}
+.note{margin-top:18px;padding-top:15px;border-top:1px solid var(--edge);font-size:13px}
+.test{border-left:3px solid #218b79;padding-left:12px;margin:15px 0}
+.counts{border-top:0;padding:0;margin:18px 0;gap:8px}
+.counts div{background:#f2f7f6;border-radius:11px;text-align:center;padding:11px 3px}
+.counts dd{font-size:23px;margin:0}
+.counts dt,.status{font-size:13px}
+.status{color:var(--sub);padding:11px 0;border-top:1px solid var(--edge);gap:4px}
+.status b{color:var(--ink);font-weight:550}
+footer{padding:15px 3px;gap:4px}
+@media(max-width:750px){main{width:min(94%,560px);padding-top:19px}header{margin-bottom:16px}.panels{grid-template-columns:1fr;gap:12px;margin-top:12px}section{padding:18px;border-radius:15px}.head{gap:12px}.steps{display:block;margin-top:14px;padding:0}.steps div,.steps div:first-child{padding:12px 0;border:0;display:grid;align-items:center;grid-template-columns:1fr auto}.steps div+div{border-top:1px solid var(--edge)}.steps div:last-child{padding-bottom:0}.steps small{grid-column:1/-1}.steps dd{font-size:16px;margin:0}.brand{gap:7px}.status b{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><b>ZCZ</b> MOTORS</div>
+    <span class="local"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>本机管理</span>
+  </header>
+  <section aria-labelledby="title">
+    <div class="head">
+      <div><h1 id="title">WhatsApp 收件</h1><p>原业务号　+64 210 000 6501</p></div>
+      <span class="pill" id="overall" role="status">正在检查</span>
+    </div>
+    <dl class="steps">
+      <div><dt>接收通道</dt><dd id="route">—</dd><small id="checkAt">等待检查</small></div>
+      <div><dt>原业务号</dt><dd id="connected">—</dd><small id="subscription">等待确认通知状态</small></div>
+      <div><dt>5701 新来信实测</dt><dd id="latency">—</dd><small id="testAt">目标为 60 秒以内</small></div>
+    </dl>
+    <p id="warning" role="alert" hidden></p>
+  </section>
+  <div class="panels">
+    <section>
+      <h2 id="setup">开启正式收件</h2>
+      <p id="explain">仅接收业务号的新来信、送达和已读回执，以及手机发出的消息副本。不发送消息，不翻译，不导入历史记录。</p>
+      <div id="credentials">
+        <p>打开 <a href="https://www.ycloud.com/console/#/app/developers/apikey" target="_blank" rel="noopener noreferrer">YCloud 密钥页 ↗</a>，在 Default key 旁点 Look，复制密钥并粘贴到下方。</p>
+        <label for="key">YCloud API Key</label>
+        <input type="password" id="key" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="8192" placeholder="在此粘贴密钥" aria-describedby="privacy" data-1p-ignore data-lpignore="true">
+        <button id="connect" type="button" disabled>核验并开启正式收件</button>
+        <small id="privacy">API Key 仅供本次操作，提交后立即清空。请勿让浏览器保存密钥，也不要发送给他人。</small>
+      </div>
+      <p class="test" id="how" hidden>请用 <b>021 000 5701</b> 给原业务号发一条新消息，查看上方实测用时。测试号不计入客户。</p>
+      <p class="note" id="stored">用于验证通知的签名密钥将保存在 Mac 钥匙串中。</p>
+    </section>
+    <section>
+      <h2>收件记录</h2>
+      <dl class="counts">
+        <div><dt>消息</dt><dd id="messages">—</dd></div>
+        <div><dt>回执</dt><dd id="receipts">—</dd></div>
+        <div><dt>重复通知</dt><dd id="duplicates">—</dd></div>
+      </dl>
+      <div class="status"><span>最近收件</span><b id="lastAt">—</b></div>
+      <div class="status"><span>最近手机同步</span><b id="phoneSynced">—</b></div>
+      <p>实测用时只计算消息到达 Mac 的时间。手机同步不能证明每部手机已收到或已读。</p>
+      <div id="attachments" class="note" hidden>
+        <h2>新收照片和视频</h2>
+        <p id="mediaCounts"></p>
+        <p id="mediaInfo" role="status"></p>
+        <details id="authorize">
+          <summary>授权下载受限附件</summary>
+          <p>从 <a href="https://www.ycloud.com/console/#/app/developers/apikey" target="_blank" rel="noopener noreferrer">YCloud 密钥页 ↗</a> 复制原业务号的 API Key，仅用于核对原号和下载来信附件。密钥仅在本次收件服务运行期间保留在内存中，服务重启后需重新授权。请勿让浏览器保存密钥。</p>
+          <label for="mediaKey">附件下载专用 · YCloud API Key</label>
+          <input id="mediaKey" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="8192" data-1p-ignore data-lpignore="true">
+          <button id="mediaAuth" type="button" disabled>本次授权下载照片和视频</button>
+        </details>
+        <button type="button" id="mediaStop" hidden>清除下载密钥</button>
+      </div>
+    </section>
+  </div>
+  <footer><span>奥克兰时间 · 每 3 秒更新</span><span id="refresh">正在读取本机状态</span></footer>
+</main>
+<script>
+'use strict';
+(() => {
+  const el = id => document.getElementById(id);
+  const key = el('key'), send = el('connect');
+  const mediaKey=el('mediaKey');
+  const fmt = new Intl.DateTimeFormat('en-NZ', {
+    timeZone:'Pacific/Auckland', day:'2-digit', month:'2-digit',
+    hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'
+  });
+  function stamp(t) {
+    if (!Number.isFinite(t) || t<=0 || t>=10000000000) return '暂无记录';
+    const p = Object.fromEntries(fmt.formatToParts(new Date(t*1000)).map(x => [x.type,x.value]));
+    return p.month+'/'+p.day+' '+p.hour+':'+p.minute+':'+p.second;
+  }
+  function set(id,text,tone='') {
+    const node=el(id);
+    if (node.textContent!==text) node.textContent=text;
+    if (node.dataset.tone!==tone) node.dataset.tone=tone;
+  }
+  let state=null, posting=false, polling=false, generation=0, uncertain=false;
+  function controls() {
+    const on=state?.active && state.connected && state.route;
+    const busy=posting || state?.busy;
+    const editing=document.activeElement===key || !!key.value;
+    el('credentials').hidden=!!on && !editing;
+    el('how').hidden=!on || state.testAt>0;
+    send.disabled=!!(on || busy || uncertain || !state?.route || !key.value.trim());
+    el('attachments').hidden=!state?.configured;
+    el('authorize').hidden=!!state?.mediaAuthorized;
+    el('mediaStop').hidden=!state?.mediaAuthorized;
+    el('mediaStop').disabled=!!busy;
+    el('mediaAuth').disabled=!!busy || !mediaKey.value.trim() || !state?.configured;
+    if (state?.mediaAuthorized) mediaKey.value='';
+    set('connect',busy?'正在核验，请稍候':on?'已开启正式收件':
+      state?.configured?'重新核验并恢复收件':'核验并开启正式收件');
+  }
+  function draw(d,warning='') {
+    state=d;
+    const ok=d && d.route && d.active && d.connected;
+    set('overall',!d?'状态暂不可用':d.busy?'处理中':!d.route?'通道未连通':
+      !d.connected?'等待核验':!d.active?'通知未开启':d.error?'收件需核对':'已开启正式收件',
+      ok && !d.error?'ok':'wait');
+    set('route',!d?'—':d.route?'已连通':'未连通',d?.route?'ok':'wait');
+    set('checkAt',d?.checkAt?'检查于 '+stamp(d.checkAt):'等待通道检查');
+    set('connected',!d?'—':d.connected?'核验通过':'待核验',d?.connected?'ok':'wait');
+    set('subscription',!d?'通知状态未知':d.active?'实时通知已开启':d.configured?'等待实际来信核对通知':'实时通知未开启');
+    set('mediaCounts',d?.media?'本机已保存 '+d.media.ready+' 份，等待下载 '+d.media.pending+' 份，已过期 '+d.media.expired+' 份。':'正在检查本机附件。');
+    set('mediaInfo',d?.mediaError || (d?.mediaAuthorized?'本次已授权下载受限附件。':'新附件会自动尝试下载。若平台要求密钥，请在下方单独授权。'),
+        d?.mediaError?'wait':d?.mediaAuthorized?'ok':'');
+    const measured=d && d.testAt>0 && Number.isSafeInteger(d.testMs) && d.testMs>=0;
+    set('latency',!d?'—':measured?(d.testMs/1000).toFixed(3).replace(/\.?0+$/,'')+' 秒':
+      d.testAt>0?'已收到，耗时待核':'等待新消息',measured?(d.testMs<=60000?'ok':'wait'):'');
+    set('testAt',d?.testAt?stamp(d.testAt)+(measured && d.testMs>60000?' · 超过 60 秒':''):'目标为 60 秒以内');
+    set('setup',ok?'收件范围':d?.configured?'恢复正式收件':'开启正式收件');
+    set('stored',d?.configured?'通知签名密钥已保存到 Mac 钥匙串。':'用于验证通知的签名密钥将保存在 Mac 钥匙串中。');
+    for (const name of ['messages','receipts','duplicates']) {
+      set(name,Number.isSafeInteger(d?.[name]) && d[name]>=0?d[name].toLocaleString('zh-CN'):'—');
+    }
+    for (const name of ['lastAt','phoneSynced']) set(name,d?stamp(d[name]):'—');
+    set('refresh',d?'已更新 '+stamp(Math.floor(Date.now()/1000)).slice(6):'暂时无法刷新');
+    const detail=d?.error || '';
+    const safe=/[A-Za-z0-9_+=.-]{12,}|https?:|[\r\n]/i.test(detail) || detail.length>150
+      ? '收件服务返回异常，请核对业务号与通知状态。' : detail;
+    const error=warning || (uncertain?'提交结果待核，请先核对 YCloud 通知状态，勿重复提交。':'') || safe;
+    set('warning',error);
+    el('warning').hidden=!error;
+    controls();
+  }
+  async function load(submit=false,path='/connect') {
+    if (posting || !submit && polling) return;
+    if (submit && (path==='/connect'?send.disabled:path==='/media-auth'?el('mediaAuth').disabled:el('mediaStop').disabled)) return;
+    const id=++generation;
+    const controller=new AbortController();
+    const timeout=setTimeout(()=>controller.abort(),submit?100000:8000);
+    const options={cache:'no-store',mode:'same-origin',redirect:'error',signal:controller.signal};
+    if (submit) {
+      posting=true;
+      polling=false;
+      options.method='POST';
+      options.headers={'Content-Type':'application/json','X-ZCZ-App':'live'};
+      const input=path==='/connect'?key:mediaKey;
+      options.body=JSON.stringify(path==='/media-stop'?{}:{key:input.value.trim()});
+      input.value='';
+    } else polling=true;
+    controls();
+    try {
+      const response=await fetch(submit?path:'/state',options);
+      const next=await response.json();
+      if (generation!==id) return;
+      if (!next || ['route','connected','active','busy','configured'].some(k=>typeof next[k]!=='boolean')
+          || typeof next.error!=='string' || !response.ok && !next.error) throw Error();
+      if (next.connected && next.active && next.route && !next.busy) uncertain=false;
+      draw(next);
+    } catch {
+      if (generation!==id) return;
+      if (submit && path==='/connect') uncertain=true;
+      draw(null,uncertain?'核验结果待确认，请先核对 YCloud 通知，勿重复提交。':'暂时无法连接本机服务，稍后自动重试。');
+    } finally {
+      clearTimeout(timeout);
+      if (generation===id) {posting=false;polling=false;controls();}
+    }
+  }
+  key.addEventListener('input',controls);
+  send.addEventListener('click',()=>load(true));
+  mediaKey.addEventListener('input',controls);
+  el('mediaAuth').addEventListener('click',()=>load(true,'/media-auth'));
+  el('mediaStop').addEventListener('click',()=>load(true,'/media-stop'));
+  window.addEventListener('pagehide',()=>{key.value='';mediaKey.value='';});
+  load();
+  setInterval(()=>load(),3000);
+})();
+</script>
+</body>
+</html>

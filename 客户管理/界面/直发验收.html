@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>WhatsApp 直发测试 · ZCZ Motors</title>
+<style>
+:root{color-scheme:light;--ink:#173337;--muted:#536a70;--line:#d7e4e3;--green:#006653;--mint:#e1f5ed;--gold:#90510c;--sand:#fff2dc;--red:#ae3629}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:#f3f7f7;color:var(--ink);margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+main{width:min(1010px,93%);margin:0 auto;padding:25px 0 40px}
+header,.row,.action,footer,.itemhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{margin-bottom:20px;font-size:14px}
+.brand{font-weight:650;letter-spacing:.4px}.brand b{display:inline-block;margin-right:6px;font-size:21px;letter-spacing:-1px;font-weight:900;transform:skew(-9deg);color:var(--green)}
+section{padding:23px;background:white;border:1px solid var(--line);border-radius:19px;box-shadow:0 3px 12px #16323a05;min-width:0}
+h1,h2,h3,p,blockquote{margin:0}
+h1{font-size:clamp(23px,3vw,29px);line-height:1.35;letter-spacing:-.7px}
+h2{font-size:18px;line-height:1.4;display:flex;align-items:center;gap:11px}
+h2 i{font-style:normal;font-size:15px;border-radius:9px;display:inline-grid;place-items:center;color:var(--green);background:var(--mint);width:28px;height:28px}
+h3{font-size:15px}
+p,small,footer,.hint{color:var(--muted)}
+p{margin-top:8px;font-size:14px}
+small,footer,.hint{font-size:13px}
+small{display:block;margin-top:7px}
+section+section{margin-top:14px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:15px;margin-top:15px}
+#notice,#feedback{overflow-wrap:anywhere;border-radius:10px;padding:10px 13px;margin-top:14px;font-size:14px;background:#f2f6f6}
+[data-tone="ok"]{color:var(--green)!important;background:var(--mint)!important}
+[data-tone="wait"]{color:var(--gold)!important;background:var(--sand)!important}
+.tag{font-size:13px;font-weight:600;display:inline-flex;padding:4px 11px;border-radius:20px;align-items:center;gap:6px;color:var(--muted);background:#e8f0f1}
+.tag:before{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+.number{white-space:nowrap;font-weight:650}
+blockquote{margin:16px 0;font-size:clamp(17px,2vw,22px);font-weight:600;padding:16px 10px;background:#f0f6f5;border-radius:13px;text-align:center}
+button,input{font:inherit;border-radius:10px}
+button{border:0;background:var(--green);color:white;font-weight:600;min-height:46px;cursor:pointer;padding:11px 14px;width:100%}
+button:enabled:hover{filter:brightness(.93)}
+button:disabled{cursor:default;background:#e5edec;color:var(--muted)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #00856a66;outline-offset:3px}
+.action{flex-wrap:nowrap}
+#mic{flex:1;display:flex;justify-content:center;align-items:center;gap:9px}
+#mic.recording{background:var(--red);color:white}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#cancel{width:auto;color:var(--ink);background:#edf2f2}
+#heard{font-size:14px;color:var(--green);margin-top:9px}
+#bar{height:5px;border-radius:20px;overflow:hidden;background:#e6efef;margin-top:11px}
+#progress{display:block;background:var(--red);width:0;height:100%}
+a{color:var(--green);text-underline-offset:3px;font-weight:600}
+label{display:block;font-size:14px;font-weight:600;margin:15px 0 5px}
+input[type=password]{display:block;width:100%;font-size:16px;padding:11px 12px;border:1px solid #aac4c0;background:white}
+.check{display:flex;align-items:flex-start;gap:9px;margin:15px 0}
+.check input{accent-color:var(--green);flex:none;width:18px;height:18px;margin:2px 0}
+article{border-top:1px solid var(--line);margin-top:15px;padding-top:15px}
+article p{font-size:15px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+article p[lang=en]{color:var(--muted);margin-top:3px;font-size:14px}
+.itemhead{gap:5px}
+.itemhead b{color:var(--muted);font-size:13px}
+#empty{padding:24px 0}
+footer{margin-top:16px;padding:0 3px}
+@media(max-width:775px){main{width:min(94%,560px);padding-top:17px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}section{padding:17px;border-radius:15px}header{margin:0 3px 14px}.row{gap:7px}section+section{margin-top:12px}}
+#mic:not(.recording){background:#edf2f2;color:var(--ink)} #choose{margin:15px 0 8px}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><b>ZCZ</b> MOTORS</div><span class="hint">Mac 本机验收</span></header>
+<section>
+ <div class="row"><h1>WhatsApp 直发测试</h1><span id="online" class="tag">正在检查连接</span></div>
+ <p>只向测试号 <span class="number">021 000 5701</span> 发送。可先测文字、图片和视频，语音稍后单独测。</p>
+ <div id="notice" role="status" hidden></div>
+ <div id="feedback" role="alert" hidden></div>
+</section>
+<div class="layout">
+ <div id="setup">
+  <section>
+   <div class="row"><h2>语音转文字</h2><span class="tag" id="voiceState">可稍后测</span></div>
+   <div id="instruction">
+     <p>用 iPhone「语音备忘录」录一句「哈喽哈喽」或「请问您需要什么颜色？」。点「共享」→「隔空投送」发到 Mac mini，从「下载」选择录音。</p>
+     <small>支持 AAC 格式 M4A、PCM 格式 WAV。最长 60 秒，最大 12 MB。</small>
+   </div>
+   <blockquote id="transcript" hidden></blockquote>
+   <input type="file" id="phone" accept=".m4a,.wav,audio/mp4,audio/wav" hidden>
+   <button type="button" id="choose" disabled>选择 iPhone 录音</button>
+   <div class="action">
+    <button id="mic" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M9 22h6"/></svg><span id="micText">开始录音</span></button>
+    <button id="cancel" type="button" hidden>取消</button>
+   </div>
+   <div id="bar" hidden><span id="progress"></span></div>
+   <div id="heard" role="status"></div>
+   <small>录音只在这台 Mac 上识别，对方只收到英文文字。外接麦克风最多录制 8 秒。</small>
+  </section>
+  <section>
+   <div class="row"><h2>发送测试</h2><span id="sendState" class="tag">等待听写</span></div>
+   <p id="why">正在核实本次可测项目。</p>
+   <div id="access" hidden>
+    <p>打开 <a href="https://www.ycloud.com/console/#/app/developers/apikey" target="_blank" rel="noopener noreferrer">YCloud 密钥页 ↗</a>，在 Default key 旁点 Look，复制并粘贴到这里。</p>
+    <label for="key">YCloud API Key</label>
+    <input id="key" type="password" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" data-1p-ignore data-lpignore="true" maxlength="8192" placeholder="在此粘贴密钥" aria-describedby="privacy">
+    <small id="privacy">只供本次使用，提交时清空。请勿让浏览器保存，也不要发到聊天里。</small>
+    <label class="check"><input id="free" type="checkbox" autocomplete="off"><span id="quota">请核对免费余量</span></label>
+    <button id="run" disabled type="button">只向 021 000 5701 测试</button>
+   </div>
+  </section>
+ </div>
+ <section>
+  <div class="row"><h2>本次测试内容</h2><span class="hint">中文原意与英文消息</span></div>
+  <div id="items"><p id="empty">正在读取 4 条固定内容…</p></div>
+  <p>用时从点击测试起累计到收到该条回执，不含手机提交时间。已发出不代表已送达或已读。</p>
+ </section>
+</div>
+<footer><span>每 2 秒自动刷新</span><span id="refresh">等待本机状态</span></footer>
+</main>
+<script>
+'use strict';
+(() => {
+ const $=id=>document.getElementById(id);
+ const key=$('key'),free=$('free'),run=$('run'),mic=$('mic');
+ const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname) && ['http:','https:'].includes(location.protocol) && window===window.top;
+ const available=!!(navigator.mediaDevices?.getUserMedia && window.AudioContext && window.OfflineAudioContext);
+ const words={pending:'等待发送',ready:'待测试',idle:'未开始',queued:'排队中',sending:'发送中',accepted:'已受理',sent:'已发送',delivered:'已送达',read:'已读',failed:'发送失败',error:'异常',uncertain:'发送待核',skipped:'未执行',blocked:'未发送',cancelled:'已取消',running:'处理中',waiting:'等待中',draft:'待测试',unknown:'待核实'};
+ let state=null,valid=false,polling=false,writing='',sent=false,revision=0,active=null,rendered='';
+ const clean=value=>typeof value!=='string'?'':value.replace(/https?:\/\/\S+|[A-Za-z0-9_+=./-]{20,}/gi,'[已隐藏]').slice(0,1000);
+ function put(id,text,tone=''){
+   const o=$(id);
+   if(o.textContent!==text)o.textContent=text;
+   o.dataset.tone=tone;
+ }
+ function note(id,text,tone=''){
+   put(id,clean(text).replace(/[!-~]{12,}/g,'[已隐藏]'),tone);$(id).hidden=!text;
+ }
+ function clear(){key.value='';free.checked=false}
+ function canRecord(){return local&&valid&&state&&!state.busy&&!state.locked&&!sent&&!writing&&!active}
+ function ready(){return canRecord()&&state.online}
+ function rowsOK(){return state?.rows?.length===4 && state.rows.every(r=>[r.title,r.zh,r.en].every(s=>typeof s==='string'&&s.trim()))}
+ function plan(){
+   const modes=state?.modes||[];
+   if(state?.voice&&modes.includes('all'))return 'all';
+   if(modes.includes('basic'))return 'basic';
+   return state?.voice&&modes.includes('voice')?'voice':'';
+ }
+ let scope='';
+ function controls(){
+   const voice=!!state?.voice,locked=sent||state?.locked,working=!!(writing||state?.busy);
+   put('online',!valid?'本机状态待核':state.online?'测试通道在线':'测试通道离线',valid&&state.online?'ok':'wait');
+   const mode=plan(),amount={all:4,basic:3,voice:1}[mode],listening=writing==='voice'||writing==='phone';
+   const preview=mode==='basic'?'':state?.rows?.[3]?.zh;
+   if(scope!==mode+preview){clear();scope=mode+preview}
+   put('voiceState',voice?'听写通过':locked?'本轮已结束':active?.live?'正在录音':active?'等待麦克风':listening?'正在听写':mode==='basic'?'可稍后测':'待录音',voice?'ok':'');
+   $('instruction').hidden=voice||!!locked;
+   $('transcript').hidden=!voice;
+   put('transcript',voice?state.rows[3].zh+' → '+state.rows[3].en:'');
+   $('choose').disabled=!canRecord();
+   $('choose').hidden=voice||!!locked||!!active;
+   put('choose',listening?'正在本机识别…':'选择 iPhone 录音');
+   mic.hidden=voice||!!locked;
+   mic.disabled=active?!active.live:!available||!canRecord();
+   mic.classList.toggle('recording',!!active?.live);
+   $('bar').hidden=!active?.live;
+   $('cancel').hidden=!active;
+   if(!active?.live)put('micText',active?'等待授权…':listening?'正在听写…':'使用外接麦克风录音');
+   put('sendState',working?'处理中':locked?'已锁定':mode?'待确认':'等待听写',locked?'wait':'');
+   put('why',listening?'等待本机核对测试句。':writing==='run'?'正在提交，请勿重复操作。':state?.busy?'本机正在处理，请等待结果。':
+    locked?'本轮已提交，请查看回执。':!valid?'正在核实本机状态。':
+    !state.online?'测试通道未就绪，请等待自动重连。':!mode?'前三条不会重复发送。请先选择手机录音。':
+    !rowsOK()?'测试内容尚未准备齐全。':mode==='basic'?'只发前三条，不需要麦克风。':
+    mode==='voice'?'只发第 4 条语音的英文译文。':'这次发 4 条，包含录音的英文译文。');
+   $('access').hidden=!mode||!!locked;
+   put('quota','我已核实，至少还有 '+(amount||0)+' 条免费服务消息可用。');
+   put('run','仅向 021 000 5701 发送 '+(amount||0)+' 条测试消息');
+   if(locked || (valid&&!mode))clear();
+   run.disabled=!(ready()&&mode&&rowsOK()&&key.value.trim()&&free.checked);
+ }
+ function paintRows(rows){
+   const next=JSON.stringify(rows);
+   if(rendered===next)return;
+   rendered=next;
+   const frag=document.createDocumentFragment();
+   function child(parent,tag,content,attr){
+     const node=document.createElement(tag);node.textContent=content;
+     if(attr)node.className=attr;
+     parent.append(node);return node;
+   }
+   for(const r of rows){
+     const a=child(frag,'article',''),h=child(a,'div','','itemhead');
+     child(h,'h3',clean(r.title));
+     const label=Object.hasOwn(words,r.status)?words[r.status]:clean(r.status)||'待核实';
+     const time=Number.isFinite(r.ms)&&r.ms>=0?' · '+(r.ms/1000).toFixed(3).replace(/\.?0+$/,'')+' 秒':'';
+     const badge=child(h,'b',label+time);
+     if(['已读','已送达'].includes(label))badge.dataset.tone='ok';
+     if(/异常|失败|待核/.test(label))badge.dataset.tone='wait';
+     child(a,'p',clean(r.zh));
+     child(a,'p',clean(r.en)).lang='en';
+   }
+   if(!rows.length)child(frag,'p','等待本机提供测试内容。');
+   $('items').replaceChildren(frag);
+ }
+ async function request(path,options,ms){
+   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),ms);
+   try{
+     const res=await fetch(path,{cache:'no-store',mode:'same-origin',redirect:'error',referrerPolicy:'same-origin',signal:ac.signal,...options});
+     const d=await res.json();
+     if(!d||typeof d!=='object'||(!res.ok&&d.ok!==false))throw Error();
+     return d;
+   }finally{clearTimeout(timer)}
+ }
+ async function poll(){
+   if(!local||polling)return;
+   polling=true;
+   const rev=revision;
+   try{
+     const next=await request('/state',{},6000);
+     if(rev!==revision)return;
+     if(['online','voice','busy','locked'].some(k=>typeof next[k]!=='boolean')||!Array.isArray(next.rows)||next.rows.some(r=>!r||typeof r!=='object'))throw Error();
+     state=next;valid=true;
+     // A failed preflight explicitly confirms that no message was attempted.
+     // Requiring a fresh recording and key prevents a replay after a timeout.
+     if(sent&&!writing&&!state.locked&&!state.busy&&
+        (state.modes?.includes('voice')||String(state.notice).includes('没有发送')))sent=false;
+     if(active&&(state.locked||state.busy||state.voice))cancelRecording();
+     note('notice',next.notice||'');
+     paintRows(next.rows);
+     put('refresh','本机已刷新 · '+new Date().toLocaleTimeString('zh-CN',{hour12:false}));
+   }catch{
+     if(rev!==revision)return;
+     valid=false;put('refresh','状态暂不可用，正在重试');
+   }finally{polling=false;controls()}
+ }
+ async function post(action,body,type){
+   const isRun=action==='run';
+   revision++;writing=action;
+   controls();
+   try{
+     const result=await request('/'+action,{method:'POST',body,headers:{'Content-Type':type,'X-ZCZ-App':'direct'}},isRun?110000:40000);
+     if(typeof result.ok!=='boolean'||typeof result.notice!=='string')throw Error();
+     if(!result.ok&&isRun)sent=false;
+     note('feedback',result.ok?'':(result.notice||'本次操作未通过。'),'wait');
+     if(!isRun)put('heard','');
+   }catch{
+     note('feedback',isRun?'提交结果待核，请查看回执，勿重复发送。':'本次听写未能确认，请查看本机状态。','wait');
+   }finally{
+     revision++;valid=false;writing='';controls();void poll();
+   }
+ }
+ run.addEventListener('click',()=>{
+   const mode=plan();
+   if(run.disabled||!ready()||!mode||!rowsOK()||!free.checked||!key.value.trim())return;
+   sent=true;
+   const body=JSON.stringify({key:key.value.trim(),free:true,mode,spoken:mode==='basic'?'':state.rows[3].zh});
+   clear();
+   void post('run',body,'application/json');
+ });
+ $('choose').addEventListener('click',()=>{if(canRecord())$('phone').click()});
+ $('phone').addEventListener('change',()=>{
+   const file=$('phone').files?.[0];$('phone').value='';
+   if(!file||!canRecord())return;
+   if(!/\.(m4a|wav)$/i.test(file.name)||file.size<44||file.size>12*1024*1024){
+     note('feedback','请选一个不超过 12 MB 的 M4A 或 WAV 文件。','wait');return
+   }
+   clear();
+   void post('phone',file,'application/octet-stream')
+ });
+ key.addEventListener('input',controls);
+ free.addEventListener('change',controls);
+ function release(r){
+   clearInterval(r.clock);clearTimeout(r.limit);
+   if(r.tap){r.tap.onaudioprocess=null;r.tap.disconnect()}
+   r.source?.disconnect();
+   r.stream?.getTracks().forEach(t=>t.stop());
+   if(r.ctx&&r.ctx.state!=='closed')void r.ctx.close().catch(()=>{});
+ }
+ function cancelRecording(message='已取消录音。'){
+   const r=active;if(!r)return;
+   active=null;release(r);r.parts.length=0;
+   put('heard',message);controls();
+ }
+ async function makeWav(samples,rate){
+   const length=Math.min(8*16000,Math.round(samples.length*16000/rate));
+   if(length<3200)throw Error();
+   const offline=new OfflineAudioContext(1,length,16000);
+   const data=offline.createBuffer(1,samples.length,rate);
+   data.copyToChannel(samples,0);
+   const source=offline.createBufferSource();
+   source.buffer=data;source.connect(offline.destination);source.start(0);
+   const audio=await offline.startRendering(),pcm=audio.getChannelData(0);
+   if(audio.sampleRate!==16000||pcm.length!==length)throw Error();
+   const view=new DataView(new ArrayBuffer(44+pcm.length*2));
+   const label=(offset,text)=>{for(let i=0;i<text.length;i++)view.setUint8(offset+i,text.charCodeAt(i))};
+   const u32=(i,v)=>view.setUint32(i,v,true),u16=(i,v)=>view.setUint16(i,v,true);
+   label(0,'RIFF');u32(4,36+pcm.length*2);label(8,'WAVE');label(12,'fmt ');
+   u32(16,16);u16(20,1);u16(22,1);u32(24,16000);u32(28,32000);
+   u16(32,2);u16(34,16);label(36,'data');u32(40,pcm.length*2);
+   for(let i=0;i<pcm.length;i++){
+     const n=Math.min(1,Math.max(-1,pcm[i]));
+     view.setInt16(44+i*2,Math.round(n*(n<0?32768:32767)),true);
+   }
+   return view.buffer;
+ }
+ async function stopRecording(){
+   const r=active;
+   if(!r?.live)return;
+   active=null;release(r);
+   writing='voice';controls();
+   try{
+     const input=new Float32Array(r.count);
+     let offset=0;
+     for(const part of r.parts){input.set(part,offset);offset+=part.length}
+     r.parts.length=0;
+     const body=await makeWav(input,r.rate);
+     if(document.hidden||sent||state?.locked||state?.busy||!valid)throw Error();
+     put('heard','正在本机核对这句话…');
+     await post('voice',body,'audio/wav');
+   }catch{
+     writing='';put('heard','');controls();
+     note('feedback','未取得完整录音或本机状态已变化，请重试。','wait');
+   }
+ }
+ async function startRecording(){
+   if(!available||!canRecord()||state.voice)return;
+   const r=active={live:false,parts:[],count:0};
+   note('feedback','');put('heard','');controls();
+   try{
+     r.ctx=new AudioContext();
+     const awake=r.ctx.resume().then(()=>true,()=>false);
+     const stream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1},video:false});
+     if(r!==active){stream.getTracks().forEach(t=>t.stop());return}
+     r.stream=stream;if(!await awake)throw Error();
+     if(r!==active)return;
+     if(document.hidden||r.ctx.state!=='running')throw Error();
+     r.rate=r.ctx.sampleRate;
+     r.source=r.ctx.createMediaStreamSource(stream);
+     r.tap=r.ctx.createScriptProcessor(1024,1,1);
+     r.tap.onaudioprocess=e=>{
+       if(active!==r||!r.live)return;
+       const input=e.inputBuffer.getChannelData(0),f=input.slice(0,Math.min(input.length,r.rate*8-r.count));
+       r.parts.push(f);r.count+=f.length;
+       if(r.count>=r.rate*8)void stopRecording();
+     };
+     stream.getAudioTracks().forEach(t=>t.addEventListener('ended',()=>{if(active===r)cancelRecording('麦克风已断开，本次未提交。')}));
+     r.source.connect(r.tap);
+     // Leave the processor output empty. No loopback of the microphone signal.
+     r.tap.connect(r.ctx.destination);
+     r.live=true;controls();
+     const start=performance.now();
+     const tick=()=>{
+       const seconds=Math.min(8,(performance.now()-start)/1000);
+       $('progress').style.width=String(seconds/8*100)+'%';
+       put('micText','停止 · '+seconds.toFixed(1)+' / 8 秒');
+     };
+     tick();r.clock=setInterval(tick,100);
+     r.limit=setTimeout(()=>{if(r===active)void stopRecording()},8000);
+   }catch(err){
+     if(active!==r)return;
+     cancelRecording('');
+     note('feedback',err?.name==='NotAllowedError'?'请在浏览器的网站设置里允许本机页面使用麦克风，然后重试。':'无法启动录音，请检查麦克风设备和浏览器权限。','wait');
+   }
+ }
+ mic.addEventListener('click',()=>{if(active?.live)void stopRecording();else void startRecording()});
+ $('cancel').addEventListener('click',()=>cancelRecording());
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelRecording();else void poll()});
+ window.addEventListener('pagehide',()=>{cancelRecording();clear()});
+ clear();controls();
+ if(!local){note('feedback','请在 Mac 的本机验收地址打开此页。','wait');return}
+ if(!available)note('feedback','可以直接选择 iPhone 录音。','wait');
+ void poll();
+ setInterval(()=>void poll(),2000);
+})();
+</script>
+</body>
+</html>

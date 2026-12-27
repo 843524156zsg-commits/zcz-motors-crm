@@ -1,0 +1,10 @@
+{
+  "name": "zcz-crm-workbench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "bash scripts/build.sh && node scripts/validate-artifact.mjs && node scripts/check.mjs && node scripts/check-queue.mjs && node scripts/check-mobile.mjs && node scripts/check-workbench.mjs && node scripts/check-foreground.cjs && node scripts/check-history.mjs"
+  }
+}

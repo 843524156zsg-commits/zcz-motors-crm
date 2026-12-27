@@ -1,0 +1,198 @@
+仅供代码审阅。本文保留原流程与版本判断，所有身份、签名基准、设备、目录和应用配置均为示例。
+工具名称仅标识历史调用，时区示例为 UTC。未附授权材料，请勿作为脚本执行。
+
+| """Local check and manually confirmed Xcode update for a registered test device."""
+| from datetime import datetime, timezone, timedelta
+| from pathlib import Path
+| from zoneinfo import ZoneInfo
+| from typing import NamedTuple
+| import argparse
+| import hashlib
+| import json
+| import os
+| import plistlib
+| import subprocess
+| import sys
+| import tempfile
+|
+| PROJECT = Path("<PROJECT_ROOT>")
+| CACHE = Path("<SIGNING_CACHE>")
+| PRODUCT = Path("<DEBUG_PRODUCTS>/ExampleApp.app")
+| RECORD = CACHE / "<EXPIRY_RECORD>.json"
+| BUNDLE = "invalid.example.App"
+| # Pin the original signed profile without putting the device or team ID in the script.
+| ORIGINAL = "<PROFILE_SHA256>"
+| NZ = ZoneInfo("Etc/UTC")
+|
+|
+| class Stop(Exception):
+|     pass
+|
+|
+| class Build(NamedTuple):
+|     version: str
+|     number: int
+|     expires: datetime
+|
+|
+| def require(value, message):
+|     if not value:
+|         raise Stop(message)
+|
+|
+| def run(*args, seconds=40):
+|     return subprocess.run(args, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+|                           stderr=subprocess.DEVNULL, timeout=seconds, check=True).stdout
+|
+|
+| def inspect(app, original=False, expected_device=None):
+|     profile = app / "embedded.mobileprovision"
+|     require(profile.is_file(), "缺少原测试签名文件，无法安全核对。")
+|     if original:
+|         require(hashlib.sha256(profile.read_bytes()).hexdigest() == ORIGINAL, "原始签名基准不匹配。")
+|     run("<TOOL_DIR>/codesign", "--verify", "--strict", app)
+|     p = plistlib.loads(run("<TOOL_DIR>/security", "cms", "-D", "-i", profile))
+|     ent = plistlib.loads(run("<TOOL_DIR>/codesign", "-d", "--entitlements", ":-", app))
+|     info = plistlib.loads((app / "Info.plist").read_bytes())
+|     team, = p["TeamIdentifier"]
+|     devices = p["ProvisionedDevices"]
+|     # New team profiles may contain more than one phone. The original pinned
+|     # profile is still the sole authority for which phone this helper updates.
+|     require(isinstance(devices, list) and len(devices) > 0, "缺少测试设备信息。")
+|     if original or expected_device is None:
+|         require(len(devices) == 1, "无法只凭多设备签名确认原机。")
+|         udid = devices[0]
+|     else:
+|         require(devices.count(expected_device) == 1, "新签名没有包含指定的原测试设备。")
+|         udid = expected_device
+|     require(team and udid and p.get("LocalProvision") is True and
+|             info["CFBundleIdentifier"] == BUNDLE and info["CFBundleSupportedPlatforms"] == ["iPhoneOS"]
+|             and all(e.get("application-identifier") == team + "." + BUNDLE and
+|                     e.get("com.apple.developer.team-identifier") == team and
+|                     e.get("get-task-allow") is True for e in (p["Entitlements"], ent)),
+|             "未能核实开发团队、测试设备或应用身份。")
+|     expiry = p["ExpirationDate"].replace(tzinfo=timezone.utc)
+|     return Build(info["CFBundleShortVersionString"], int(info["CFBundleVersion"]), expiry), (team, udid)
+|
+|
+| def device(*args):
+|     return json.loads(run("<TOOL_DIR>/xcrun", "devicectl", *args, "--json-output", "-",
+|                           "--timeout", "45", seconds=55))["result"]
+|
+|
+| def installed(udid):
+|     matches = [d for d in device("list", "devices")["devices"]
+|                if d.get("hardwareProperties", {}).get("udid") == udid]
+|     require(len(matches) == 1, "未找到原测试手机，请连接并解锁 指定测试机。")
+|     d = matches[0]
+|     cp, dp = d["connectionProperties"], d["deviceProperties"]
+|     require(cp.get("tunnelState")!="unavailable", "原测试手机当前不在线。请用数据线连接并解锁原机后重试。未更改手机。")
+|     require(d["hardwareProperties"]["productType"] == "<PRODUCT_A>" and
+|             dp["name"] == "<DEVICE_LABEL_A>" and dp.get("developerModeStatus") == "enabled"
+|             and cp["pairingState"] == "paired" and cp.get("tunnelState") in ("connected", "disconnected", "connecting"),
+|             "原测试手机未就绪。请确认连接、解锁、已配对和开发者模式。")
+|     apps = device("device", "info", "apps", "--device", udid, "--bundle-id", BUNDLE)["apps"]
+|     require(len(apps) == 1 and apps[0]["bundleIdentifier"] == BUNDLE, "未核实原机已安装的 Example CRM 测试版。")
+|     return apps[0]["version"], int(apps[0]["bundleVersion"])
+|
+|
+| def current(identity, baseline):
+|     ver, number = installed(identity[1])
+|     if RECORD.exists():
+|         data = json.loads(RECORD.read_text())
+|         require(data["origin"] == ORIGINAL, "上次更新记录来源不一致。")
+|         old = Build(data["version"], data["number"], datetime.fromisoformat(data["expiry"]))
+|     elif number == 5:
+|         old, signer = inspect(CACHE / "<PREVIOUS_BUILD>" / PRODUCT, original=True)
+|         require(signer == identity, "原测试设备或签名团队不匹配。")
+|     else:
+|         old = baseline
+|     require((ver, number) == old[:2], "真机版本与本地记录不符，请先核对 Xcode 安装记录。")
+|     return old
+|
+|
+| def describe(app):
+|     return f'{app.version}（{app.number}），签名至 {app.expires.astimezone(NZ):%Y-%m-%d %H:%M:%S} UTC'
+|
+|
+| def eligible(old, new, now):
+|     return new.expires > now and (new.number > old.number and new.expires >= old.expires or
+|         (new[:2] == old[:2] and new.expires > old.expires))
+|
+|
+| def ask(prompt, word):
+|     require(sys.stdin.isatty() and sys.stdout.isatty() and
+|             input(prompt + " 输入「" + word + "」继续，回车取消。\n").strip() == word, "已停止。")
+|
+|
+| def update(identity, old):
+|     team, udid = identity
+|     print("请先核清所有待确认的交办与编辑，更新可能需要重新登录。")
+|     ask("允许 Xcode 使用原团队向 Apple 请求更新开发签名并编译？尚不会安装。", "签名")
+|     require(installed(udid) == old[:2], "设备或版本发生变化。")
+|     with tempfile.TemporaryDirectory(prefix="example-build-") as folder:
+|         print("正在编译并检查签名，请稍候。")
+|         run("<TOOL_DIR>/xcodebuild", "-project", PROJECT / "ExampleApp.xcodeproj", "-scheme", "ExampleApp",
+|             "-configuration", "Debug", "-destination", "platform=iOS,id=" + udid,
+|             "-derivedDataPath", folder, "-allowProvisioningUpdates", "DEVELOPMENT_TEAM=" + team,
+|             "PRODUCT_BUNDLE_IDENTIFIER=" + BUNDLE, "build", seconds=600)
+|         app = Path(folder) / PRODUCT
+|         new, signer = inspect(app, expected_device=udid)
+|         require(signer == identity, "新签名设备或团队不符，已停止。")
+|         print("新测试包", describe(new))
+|         require(eligible(old, new, datetime.now(timezone.utc)), "版本未提高且有效期未延长，或签名无效。未安装。")
+|         if new.expires <= old.expires:
+|             print("本次只升级版本，有效期未延长。")
+|         ask("确认已核清待办，并覆盖安装到 指定测试机？", "安装")
+|         require(current(identity, old) == old and new.expires > datetime.now(timezone.utc),
+|                 "设备、版本或有效期已变化，已停止。")
+|         print("正在安装。若核验中断，请先查看手机版本，避免重复安装。")
+|         device("device", "install", "app", "--device", udid, str(app))
+|         require(installed(udid) == new[:2], "安装后未能核实真机版本，请检查手机。")
+|         data = dict(origin=ORIGINAL, version=new.version, number=new.number, expiry=new.expires.isoformat())
+|         with tempfile.NamedTemporaryFile(mode="w", dir=CACHE, delete=False) as f:
+|             json.dump(data, f)
+|         os.replace(f.name, RECORD)
+|         print("已核实真机版本。新签名包", describe(new))
+|
+|
+| def main():
+|     options = argparse.ArgumentParser()
+|     options.add_argument("--interactive", action="store_true")
+|     options.add_argument("--offline", action="store_true")
+|     args = options.parse_args()
+|     baseline, identity = inspect(CACHE / "<BASELINE_BUILD>" / PRODUCT, original=True)
+|     print("个人免费开发签名通常只有 7 天。Xcode 可能复用原有效期。")
+|     if args.offline:
+|         print("仅核对本地原签名包", describe(baseline))
+|         return
+|     if RECORD.is_file():
+|         saved = json.loads(RECORD.read_text())
+|         require(saved["origin"] == ORIGINAL, "上次更新记录不匹配。")
+|         baseline_print = Build(saved["version"],saved["number"],datetime.fromisoformat(saved["expiry"]))
+|     else:
+|         baseline_print = baseline
+|     print("上一次本机记录",describe(baseline_print))
+|     old = current(identity, baseline)
+|     print("原机版本与本地签名记录相符", describe(old))
+|     left = old.expires - datetime.now(timezone.utc)
+|     if left <= timedelta(0):
+|         print("记录中的签名已到期。")
+|     elif left <= timedelta(days=2):
+|         print("记录中的签名将在 48 小时内到期。")
+|     if args.interactive:
+|         update(identity, old)
+|
+|
+| if __name__ == "__main__":
+|     try:
+|         main()
+|     except Stop as e:
+|         print(e)
+|         sys.exit(1)
+|     except (EOFError, KeyboardInterrupt):
+|         print("已中止，请核对当前状态。")
+|         sys.exit(1)
+|     except Exception:
+|         print("未能完成核验。请检查原签名包、设备连接及 Xcode 状态。未确认成功前请勿重复安装。")
+|         sys.exit(1)

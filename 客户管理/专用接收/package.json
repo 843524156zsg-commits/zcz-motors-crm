@@ -1,0 +1,10 @@
+{
+  "name": "zcz-crm-notify",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "test": "bash scripts/build.sh && node scripts/validate-artifact.mjs && node scripts/check-gateway.mjs"
+  }
+}

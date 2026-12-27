@@ -1,0 +1,9 @@
+仅供代码审阅。本文保留原流程与版本判断，所有身份、签名基准、设备、目录和应用配置均为示例。
+工具名称仅标识历史调用，时区示例为 UTC。未附授权材料，请勿作为脚本执行。
+
+| #!<SHELL>
+| set -eu
+| cd "$(dirname "$0")"
+| echo '仅更新原登记三部 iPhone 中通过数据线或局域网连接且已配对、已解锁且安装了 Example CRM 1.0.8 至 1.0.21 的手机到 1.0.22。'
+| echo '请先保存编辑内容，核实待确认的交办记录。'
+| exec <TOOL_DIR>/python3 -B <CHECKS_DIR>/sales_release.py --update

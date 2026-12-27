@@ -1,0 +1,8 @@
+仅供代码审阅。本文保留原流程与版本判断，所有身份、签名基准、设备、目录和应用配置均为示例。
+工具名称仅标识历史调用，时区示例为 UTC。未附授权材料，请勿作为脚本执行。
+
+| #!<SHELL>
+| set -eu
+| cd "$(dirname "$0")"
+| echo '仅将原三台手机中已连接的 Example CRM 1.0.8 或 1.0.9 更新到 1.0.10。请先保留尚未提交的输入。'
+| exec <TOOL_DIR>/python3 -B <CHECKS_DIR>/install_demands.py --update

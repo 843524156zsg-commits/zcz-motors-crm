@@ -1,0 +1,108 @@
+仅供代码审阅。本文保留原流程与版本判断，所有身份、签名基准、设备、目录和应用配置均为示例。
+工具名称仅标识历史调用，时区示例为 UTC。未附授权材料，请勿作为脚本执行。
+
+| """仅更新原三部登记的 Example CRM 测试机，跳过旧版本回退和未连接设备。"""
+| from datetime import datetime, timezone
+| from pathlib import Path
+| import hashlib
+| import json
+| import plistlib
+| import subprocess
+| import sys
+|
+| from device_update import CACHE, PRODUCT, BUNDLE, NZ, Stop, require, inspect, device, run
+|
+|
+| APP = CACHE / '<TEAM_BUILD>' / PRODUCT
+| EXPECTED = {'<PRODUCT_A>': '<MODEL_A>', '<PRODUCT_B>': '<MODEL_B>',
+|             '<PRODUCT_C>': '<MODEL_C>'}
+|
+|
+| def authorized(app=APP, expected=('1.0.10',11)):
+|     record = json.loads((CACHE / '<DEVICE_REGISTRY>.json').read_text())
+|     manifest = app / 'embedded.mobileprovision'
+|     fingerprint = hashlib.sha256(manifest.read_bytes()).hexdigest()
+|     require(len(record)==3 and all(v['signatureProfile']==fingerprint for v in record),
+|             '签名与原三台设备的安装记录不一致，请重新核对。')
+|     provision = plistlib.loads(run('security','cms','-D','-i',manifest))
+|     tags = {hashlib.sha256(u.encode()).hexdigest()[:12]:u for u in provision['ProvisionedDevices']}
+|     require(len(tags)==3 and set(tags)=={v['deviceTag'] for v in record},
+|             '原机名单与签名不一致。')
+|     models = {tags[v['deviceTag']]:v['model'] for v in record}
+|     build,_ = inspect(app,expected_device=next(iter(models)))
+|     require(build[:2]==expected,'安装包版本与本次更新不符。')
+|     require(build.expires>datetime.now(timezone.utc),'本次签名已到期，请重新签名。')
+|     return models,build
+|
+|
+| def candidates(devices, models, *, connected_only=False):
+|     for dev in devices:
+|         h,cp,dp = (dev.get(k,{}) for k in ('hardwareProperties','connectionProperties','deviceProperties'))
+|         uid = h.get('udid')
+|         if connected_only and (cp.get('tunnelState')!='connected' or
+|                                str(cp.get('transportType','')).lower() not in ('usb','wired','localnetwork')):
+|             continue
+|         if (uid in models and EXPECTED.get(h.get('productType'))==models[uid]
+|                 and cp.get('pairingState')=='paired' and dp.get('developerModeStatus')=='enabled'
+|                 and cp.get('tunnelState') in ('connected','connecting','disconnected')):
+|             yield uid
+|
+|
+| def version(uid):
+|     apps = device('device','info','apps','--device',uid,'--bundle-id',BUNDLE)['apps']
+|     require(len(apps)==1 and apps[0]['bundleIdentifier']==BUNDLE,'未能核实原机的 Example CRM，未执行新安装。')
+|     return apps[0]['version'],int(apps[0]['bundleVersion'])
+|
+|
+| def main(check=False, *, connected_only=False, app=APP, expected=('1.0.10',11), label='优先处理',
+|          previous=(('1.0.8',9), ('1.0.9',10))):
+|     models,build = authorized(app,expected)
+|     print(f'Example CRM  {build.version}  {label}    签名有效至 {build.expires.astimezone(NZ):%Y-%m-%d %H:%M} UTC')
+|     selected = list(candidates(device('list','devices')['devices'],models,connected_only=connected_only))
+|     if connected_only:
+|         absent=[model for uid,model in models.items() if uid not in selected]
+|         if absent:
+|             print('未连接，已跳过 '+ '、'.join(absent)+'。请用数据线连接、解锁并信任这台 Mac 后重试。')
+|     if not selected:
+|         if not connected_only:
+|             print('请将已登记的测试设备 接上这台 Mac，解锁后再打开本工具。')
+|         return
+|     for uid in selected:
+|         attempted=False
+|         try:
+|             old = version(uid)
+|             print(models[uid], '当前', old[0])
+|             if old == build[:2]:
+|                 print('已核实当前版本，无需重复更新。')
+|                 continue
+|             if check:
+|                 continue
+|             if old not in previous:
+|                 print('真机版本与预期不同，已跳过。')
+|                 continue
+|             validated,current = authorized(app,expected)
+|             require(validated==models and current==build,'安装包状态有变化，已停止。')
+|             require(uid in list(candidates(device('list','devices')['devices'],models,connected_only=connected_only)) and
+|                     datetime.now(timezone.utc)<build.expires,'设备连接或签名状态已变化，请重新检查。')
+|             require(version(uid)==old,'设备上的版本刚刚发生变化，请重新检查。')
+|             print('正在覆盖更新，保留原应用数据，请保持连接。')
+|             attempted=True
+|             device('device','install','app','--device',uid,str(app))
+|             require(version(uid)==build[:2],'未核实到新版本，请在手机上检查版本后再操作。')
+|             print(models[uid], '已核实安装',build.version)
+|         except (Stop,OSError,ValueError,KeyError,subprocess.SubprocessError) as exc:
+|             if not connected_only:
+|                 raise
+|             if attempted:
+|                 print(models[uid],'更新结果待核。请先在手机上查看版本，避免重复安装。')
+|             else:
+|                 print(models[uid],str(exc) if isinstance(exc,Stop) else '当前不可用。请解锁手机，用数据线连接并信任本机后重试。')
+|
+|
+| if __name__ == '__main__':
+|     try:
+|         main(check=sys.argv[1:]!=['--update'])
+|     except Stop as exc:
+|         sys.exit(str(exc))
+|     except (OSError, ValueError, KeyError, subprocess.SubprocessError):
+|         sys.exit('未完成核对。请确认 Mac 的 Xcode 可用、手机已解锁并信任这台 Mac，再核对版本。')

@@ -1,0 +1,105 @@
+仅供代码审阅。本文保留原流程与版本判断，所有身份、签名基准、设备、目录和应用配置均为示例。
+工具名称仅标识历史调用，时区示例为 UTC。未附授权材料，请勿作为脚本执行。
+
+| """Offline build, verification or explicit local installation of the sales inbox."""
+| from pathlib import Path
+| from datetime import datetime,timezone
+| import hashlib
+| import plistlib
+| import shutil
+| import subprocess
+| import sys
+| import tempfile
+|
+| import install_demands as installer
+| from device_update import PROJECT,NZ,Stop,require,run
+|
+| VERSION=('1.0.22',23)
+| UPDATE_DEFAULT=VERSION
+| LOCAL=Path("<BUILD_OUTPUT>")
+| DEST=LOCAL/VERSION[0]/'ExampleApp.app'
+| PRIOR=(('1.0.8',9),('1.0.9',10),('1.0.10',11),('1.0.11',12),('1.0.12',13),('1.0.13',14),('1.0.14',15),('1.0.15',16),('1.0.16',17),('1.0.17',18),('1.0.18',19),('1.0.19',20),('1.0.20',21),('1.0.21',22))
+|
+| def verify(app=DEST,version=VERSION):
+|     models,build=installer.authorized(app,version)
+|     if version==VERSION:
+|         info=plistlib.loads((app/'Info.plist').read_bytes())
+|         require(info.get('NSMicrophoneUsageDescription'),'缺少麦克风使用说明。')
+|     run('<TOOL_DIR>/codesign','--verify','--deep','--strict',app)
+|     print(f'已核对版本 {build.version}（{build.number}）、签名及 {len(models)} 部原登记机型。'
+|           f'有效至UTC {build.expires.astimezone(NZ):%Y-%m-%d %H:%M:%S}。')
+|
+| def prepare_connections(app=DEST,version=VERSION):
+|     # A paired device can have an idle tunnel even on USB. A read-only probe
+|     # wakes just the original three devices. The installer rechecks every ID.
+|     models,_=installer.authorized(app,version)
+|     devices=installer.device('list','devices')['devices']
+|     for dev in devices:
+|         cp=dev.get('connectionProperties',{})
+|         if (cp.get('tunnelState')=='connected' or
+|                 str(cp.get('transportType','')).lower() not in ('usb','wired','localnetwork')):
+|             continue
+|         for uid in installer.candidates([dev],models):
+|             try:
+|                 installer.version(uid)
+|             except (Stop,OSError,ValueError,KeyError,subprocess.SubprocessError):
+|                 print(models[uid],'暂时无法读取，请解锁并保持连接。')
+|
+| def build_offline():
+|     # The existing team's signed package and install record must agree. Never
+|     # generate a profile or use account access, a network timestamp or a device.
+|     _,old=installer.authorized()
+|     require(old.expires>datetime.now(timezone.utc),'原测试签名已到期。')
+|     original=installer.APP
+|     profile=original/'embedded.mobileprovision'
+|     provision=plistlib.loads(run('<TOOL_DIR>/security','cms','-D','-i',profile))
+|     local=run('<TOOL_DIR>/security','find-identity','-v','-p','codesigning')
+|     options=[hashlib.sha1(c).hexdigest().upper() for c in provision['DeveloperCertificates']]
+|     ids=[a for a in options if a.encode() in local]
+|     require(len(ids)==1,'未找到唯一可用的原测试签名。')
+|     ent=run('<TOOL_DIR>/codesign','-d','--entitlements',':-',original)
+|     require(set(plistlib.loads(ent))=={'application-identifier','com.apple.developer.team-identifier','get-task-allow'},
+|             '请先核对原测试应用权限。')
+|     LOCAL.mkdir(exist_ok=True,mode=0o700)
+|     DEST.parent.mkdir(exist_ok=True,mode=0o700)
+|     require(not DEST.exists(),'已有此版本，未覆盖。先核验现有版本或将旧包移走。')
+|     with tempfile.TemporaryDirectory(dir=LOCAL) as tmp:
+|         root=Path(tmp)
+|         subprocess.run(['<TOOL_DIR>/xcodebuild','-project',str(PROJECT/'ExampleApp.xcodeproj'),
+|                         '-scheme','ExampleApp','-configuration','Release','-destination','generic/platform=iOS',
+|                         '-derivedDataPath',str(root),'-quiet','CODE_SIGNING_ALLOWED=NO',
+|                         'CODE_SIGNING_REQUIRED=NO','build'],check=True,timeout=600)
+|         app=root/'<RELEASE_PRODUCTS>/ExampleApp.app'
+|         require(app.is_dir() and not any(app.rglob('*.dylib')),'安装包结构异常。')
+|         shutil.copyfile(profile,app/profile.name)
+|         rights=root/'rights.plist'
+|         rights.write_bytes(ent)
+|         run('<TOOL_DIR>/codesign','--force','--sign',ids[0],'--timestamp=none','--entitlements',rights,app)
+|         verify(app)
+|         app.rename(DEST)
+|
+| def release(version=VERSION):
+|     require(version in PRIOR[-8:]+(VERSION,),'仅支持最新版或前八版。')
+|     prior=tuple(x for x in PRIOR if x[1]<version[1])
+|     return LOCAL/version[0]/'ExampleApp.app',prior
+|
+| if __name__=='__main__':
+|     try:
+|         args=sys.argv[1:]
+|         if args==['--build']:
+|             build_offline()
+|         elif args==['--update'] or (len(args)==2 and args[0] in ('--update','--verify')):
+|             version=next((v for v in PRIOR[-8:]+(VERSION,) if v[0]==args[1]),None) if len(args)==2 else UPDATE_DEFAULT
+|             app,prior=release(version)
+|             verify(app,version)
+|             if args[0]=='--update':
+|                 prepare_connections(app,version)
+|                 installer.main(check=False,connected_only=True,app=app,expected=version,label='个人首页与代我回复',previous=prior)
+|         elif not args or args==['--verify']:
+|             verify()
+|         else:
+|             sys.exit('仅支持 --verify、--build 或 --update。默认只检查本机安装包。')
+|     except Stop as exc:
+|         sys.exit(str(exc))
+|     except (OSError,ValueError,KeyError,subprocess.SubprocessError):
+|         sys.exit('未完成核对。请检查本机安装包、原团队测试签名和 Xcode 后重试。')

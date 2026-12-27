@@ -1,0 +1,120 @@
+import app from '../worker/index.js'
+import {createHash} from 'node:crypto'
+import assert from 'node:assert/strict'
+const sha=s=>createHash('sha256').update(s).digest('hex')
+const base='https://example.invalid'
+const visitor={'oai-authenticated-user-email':'demo@example.invalid','oai-authenticated-user-id':'demo'}
+let store
+const env={BUCKET:{head:async()=>store, put:async(k,b,opts)=>store={...opts,etag:'test',bytes:b},get:async()=>store&&({...store,arrayBuffer:async()=>store.bytes,body:new Response(store.bytes).body})}}
+const call=(route,headers={},method='GET',body)=>app.fetch(new Request(base+route,{method,headers,body}),env)
+const data={handoffFilter:1,generated:'2026-12-25T17:40:00+13:00',rows:[{salesVisible:true,key:'000',tail:'0000',code:'11',edits:[],dialog:[],model:'A',need:'',next:''}]}
+const publish=(body,more={})=>call('/internal/publish',{'content-type':'application/json','x-zcz-format':'zcz-view-1','x-zcz-owner':sha('zcz-view-1/demo@example.invalid'),'x-zcz-digest':sha(body),...more},'POST',body)
+assert.equal((await call('/list')).status,403)
+assert.equal((await call('/list',visitor)).status,503)
+assert.equal((await publish(JSON.stringify(data))).status,422)
+data.rows[0].key='11-0000'
+const text=JSON.stringify(data)
+assert.equal((await publish(text,visitor)).status,403)
+assert.equal((await publish(text,{'origin':base})).status,403)
+assert.equal((await publish(text,{'x-zcz-digest':'invalid'})).status,422)
+assert.equal((await publish(text)).status,200)
+assert.equal((await publish(text)).status,200)
+assert.equal((await publish(text.replace('17:40','17:30'))).status,409)
+assert.equal((await publish(text,{'x-zcz-owner':sha('other')})).status,403)
+assert.equal((await call('/list',{'oai-authenticated-user-email':'other@example.invalid','oai-authenticated-user-id':'other'})).status,403)
+assert.equal((await call('/list',{...visitor,'sec-fetch-site':'cross-site'})).status,403)
+assert.equal((await call('/save',visitor,'POST',text)).status,405)
+assert.equal((await call('/transcript',visitor,'POST',text)).status,405)
+const good=await call('/list',visitor)
+assert.match(good.headers.get('cache-control'),/no-store/)
+assert.equal(await good.text(),text)
+console.log('Owner read, visitor isolation, prior snapshot retention and private sync passed')
+
+const revision={'X-Zcz-Revision':sha(text)}
+assert.equal(good.headers.get('x-zcz-revision'),sha(text))
+const same=await call('/list',{...visitor,...revision})
+assert.equal(same.status,204)
+assert.equal(await same.text(),'')
+assert.match(same.headers.get('cache-control'),/no-store/)
+assert.equal((await call('/list',revision)).status,403)
+assert.equal((await call('/list',{...visitor,...revision,'oai-authenticated-user-email':'other@example.invalid'})).status,403)
+assert.equal((await call('/list',{...visitor,...revision,'sec-fetch-site':'cross-site'})).status,403)
+assert.equal((await call('/list',{...visitor,'X-Zcz-Revision':sha('old')})).status,200)
+assert.equal((await call('/phone',visitor,'POST',text)).status,405)
+const home=await call('/',visitor)
+assert.match(home.headers.get('cache-control'),/no-store/)
+assert.match(home.headers.get('content-security-policy'),/manifest-src 'self'/)
+const markup=await home.text()
+assert.match(markup,/apple-mobile-web-app-capable/)
+assert.match(markup,/apple-touch-icon/)
+assert.match(markup,/manifest.webmanifest/)
+assert.match(markup,/visibilitychange/)
+assert.match(markup,/setInterval\(mobileResume,10000\)/)
+assert.doesNotMatch(markup,/serviceWorker|indexedDB|CacheStorage|localStorage\.setItem\((?!'zczFav')/)
+const manifest=await call('/manifest.webmanifest',visitor)
+assert.match(manifest.headers.get('content-type'),/application\/manifest\+json/)
+const info=await manifest.json()
+assert.equal(info.start_url,'/')
+assert.equal(info.display,'standalone')
+for(const [path,width] of [['/apple-touch-icon.png',180],...info.icons.map(i=>[i.src,parseInt(i.sizes,10)])]){
+ const icon=await call(path,visitor)
+ assert.equal(icon.headers.get('content-type'),'image/png')
+ const bytes=Buffer.from(await icon.arrayBuffer())
+ assert.equal(bytes.readUInt32BE(0),0x89504e47)
+ assert.equal(bytes.readUInt32BE(16),width)
+ assert.equal(bytes.readUInt32BE(20),width)
+}
+console.log('Standalone launcher, app icons, foreground refresh and revision isolation passed')
+const nativeResponse=await call('/native',visitor)
+assert.equal(nativeResponse.status,200)
+assert.equal(nativeResponse.headers.get('x-zcz-team-entry'),'ready-v1')
+assert.match(nativeResponse.headers.get('cache-control'),/no-store/)
+const nativePage=await nativeResponse.text()
+assert.match(nativePage,/<title>ZCZ CRM<\/title>/)
+assert.match(nativePage,/<meta name="zcz-team-entry" content="ready-v1">/)
+assert.doesNotMatch(nativePage,/<script|dialog|iframe|secret|phone/)
+for(const h of [{},{...visitor,'oai-authenticated-user-email':'other@example.invalid'},{...visitor,'sec-fetch-site':'cross-site'}]){
+ const denied=await call('/native',h)
+ assert.equal(denied.status,403)
+ assert.equal(denied.headers.get('x-zcz-team-entry'),null)
+ assert.doesNotMatch(await denied.text(),/ready-v1/)
+}
+assert.doesNotMatch(markup,/id="aqConfirm"|仅授权本次向|勾选本次授权/)
+assert.match(markup,/reply:'代我回复'/)
+assert.match(markup,/点击即授权发送本客这条消息，可含报价、照片或视频/)
+assert.doesNotMatch(markup,/Frank.{0,20}终审|交办本次回复/)
+assert.match(markup,/今日新增/)
+console.log('Native sign-in route, team checks and single-action handoff passed')
+const accounts=['desk2@example.invalid','desk1@example.invalid']
+const operators=accounts.map(email=>sha('zcz-view-1/'+email)).join(',')
+const teams={'x-zcz-operators':operators,'x-zcz-desks':'Derek,Henry'}
+assert.equal((await publish(text,{...teams,'x-zcz-desks':'Derek,Frank'})).status,403)
+assert.equal((await publish(text,{...teams,'x-zcz-desks':'Henry'})).status,403)
+assert.equal((await publish(text,teams)).status,200)
+const keys=new Set()
+for(const [email,name] of [[accounts[0],'Derek'],[accounts[1],'Henry'],['demo@example.invalid','Frank']]){
+ const member={...visitor,'oai-authenticated-user-email':email}
+ const response=await call('/list',member)
+ assert.equal(response.status,200)
+ const tag=response.headers.get('x-zcz-viewer-key')
+ assert.match(tag,/^[a-f0-9]{16}$/)
+ keys.add(tag)
+ assert.equal(response.headers.get('x-zcz-viewer'),name)
+ const cached=await call('/list',{...member,'x-zcz-revision':sha(text)})
+ assert.equal(cached.status,204)
+ assert.equal(cached.headers.get('x-zcz-viewer'),name)
+ assert.equal(cached.headers.get('x-zcz-viewer-key'),tag)
+ const prior=await env.BUCKET.get
+ try{
+  env.BUCKET.get=async key=>key.includes('owner-actions')?null:prior(key)
+  const queue=await (await call('/mobile',member)).json()
+  assert.equal(queue.viewerOwner,name)
+  assert.equal(queue.viewerKey,tag)
+ }finally{env.BUCKET.get=prior}
+}
+assert.equal(keys.size,3)
+assert.equal((await publish(text,{...teams,'x-zcz-desks':'Henry,Derek'})).status,200)
+assert.equal((await call('/list',{...visitor,'oai-authenticated-user-email':accounts[0],'x-zcz-revision':sha(text)})).headers.get('x-zcz-viewer'),'Henry')
+assert.equal((await publish(text)).status,200)
+assert.equal((await call('/list',{...visitor,'oai-authenticated-user-email':accounts[0],'x-zcz-revision':sha(text)})).status,403)
+console.log('Personal desk identity, 204, updates and revocation passed')

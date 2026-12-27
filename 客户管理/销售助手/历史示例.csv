@@ -1,0 +1,6 @@
+channel,account,contact,external_id,direction,text,zh,at,owner,model
+demo,sample,test-buyer-01,d100,in,Do you have a demo SUV?,你们有演示用的SUV吗？,2024-08-20T11:09:00+08:00,Frank,示例SUV
+demo,sample,test-buyer-01,d101,out,Which year do you prefer?,您倾向哪一年的车？,2024-08-20T11:10:00+08:00,Frank,示例SUV
+demo,sample,test-buyer-01,d102,in,2022 please.,想要2022年的。,2024-08-20T11:11:00+08:00,Frank,示例SUV
+demo,sample,test-buyer-01,d102,in,2022 please.,想要2022年的。,2024-08-20T11:11:00+08:00,Frank,示例SUV
+demo,sample,test-buyer-02,,,,,,,

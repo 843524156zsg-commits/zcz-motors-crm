@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#103d34">
+  <meta name="referrer" content="same-origin">
+  <title>ZCZ Motors · 销售工作台</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script defer src="/static/voice.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header id="bar">
+    <a href="#desk" class="brand" aria-label="ZCZ Motors 销售工作台">
+      <svg aria-hidden="true" width="36" height="29" viewBox="0 0 36 29" fill="currentColor">
+        <path d="M8 2h28L16 20H8L23 7H5zM0 27l4-5h25l-3 5zM4 10h11l-5 4H1z"/>
+      </svg>
+      <span>ZCZ <em>Motors</em></span>
+    </a>
+    <nav id="nav" aria-label="主菜单"></nav>
+    <div id="controls"><span class="sandbox">模拟 · 无外发</span></div>
+  </header>
+  <div role="alert" id="offline" hidden></div>
+  <main id="app" aria-label="销售助手"><div class="empty">正在连接本机工作台…</div></main>
+  <dialog id="sheet" aria-labelledby="sheet-title"></dialog>
+  <dialog id="drawer" aria-labelledby="drawer-title"></dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <noscript>请开启 JavaScript 后重新打开销售工作台。</noscript>
+</body>
+</html>

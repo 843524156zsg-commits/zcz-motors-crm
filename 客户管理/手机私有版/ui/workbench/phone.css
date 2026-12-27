@@ -1,0 +1,125 @@
+#mTasks{border-color:#c1e2da;background:#ecf8f4;color:#086654;font-weight:650;white-space:nowrap}
+#mTasks.mWarning,#mList .merror{color:#a84413;background:#fff1db}
+#mSheet[open]{width:min(500px,96vw);max-height:88dvh;display:flex;flex-direction:column;overflow:hidden}
+#mSheet .inside{overflow:auto;min-height:0;line-height:1.65;overflow-wrap:anywhere}
+#mSheet footer,#mSheet .cap{flex-shrink:0}
+#mList article{border-top:1px solid #e3ecee;padding:12px 0}
+#mList article p{white-space:pre-wrap}
+#mList .mok{color:#007564}
+#mList .mwaiting,#mList .mtaken{color:#915500}
+#aqText{font-size:16px}
+@media(max-width:860px){
+header{padding-top:env(safe-area-inset-top);height:calc(58px + env(safe-area-inset-top))}
+#aside,.wide #detail{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);height:100dvh}
+main{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+#refresh{display:inline-flex}
+header button,#detail .tabs button,#detail .dfoot button,.waDirect,.aqModes button{min-height:38px}
+#new{white-space:nowrap}
+#q,#editor input,#editor textarea,#editor select,#detail input{font-size:16px}
+.finder input{min-width:0;width:100%}
+#detail .tabs,#detail .dfoot{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;gap:10px}
+#detail .tabs>* ,#detail .dfoot>*{white-space:nowrap;flex:none}
+#detail .tabs{min-height:46px}
+#detail .dfoot{gap:6px;padding:8px 10px}
+#detail .dhead{padding:10px 12px 6px}
+#detail .dhead .next{max-height:66px;overflow:auto}
+#detail .thread{overscroll-behavior:contain}
+#detail .bubble{font-size:14px}
+dialog #form .inside{overflow:auto}
+#aqPane .aqWho{flex-wrap:wrap}
+#aqPane .aqSend{gap:8px}
+#aqPane .aqSend button{flex:none;min-height:42px}
+#aqPane .aqConfirm{min-height:42px}
+#aqPane .aqCard{overflow-wrap:anywhere}
+}
+@media(max-width:490px){
+header #new{font-size:0;padding:6px 10px}
+header #new:after{content:'＋';font-size:20px}
+header .finder{min-width:30px}
+#detail .tabs{gap:16px;padding-inline:12px}
+#detail .tabs button{font-size:13px}
+#detail .dfoot button,.waDirect{font-size:12px;padding-inline:8px}
+#editor .formGrid{display:flex;flex-direction:column}
+#editor .formGrid input:not([type=checkbox]){width:100%;min-width:0;max-width:100%}
+}
+@media(max-width:860px){
+body{font-size:16px}
+header button,header #mTasks,.deskHead small,.region small,.classify b,.listrow .edge small,.listrow .pill,.workCounts button,.tools :is(button,select),#detail .notehead,#detail .dhead small,#detail .dfoot button,.waDirect,#detail .text-label{font-size:12px}
+#detail .dfoot .primary,#detail .tabs button,#detail .aqModes button,.classify button,.listrow .model,.region b,.listrow .issue,#aside nav button{font-size:14px}
+#detail .bubble,#detail .bubble .cn,#detail .bubble .original,#editor textarea{font-size:16px;line-height:1.55}
+#detail .caption,#detail .msg small,.bubble summary,#aqPane small{font-size:12px}
+#detail .tabs{overscroll-behavior-x:contain}
+#detail .tabs button{min-width:max-content}
+form textarea{max-width:100%}
+}
+@media(max-width:490px){header #new{font-size:0}}
+@media(max-width:600px){
+#detail .dfoot #replyChinese{order:-2;margin:0;padding-inline:12px;min-height:42px}
+#detail .dfoot [data-op=edit]{order:-1;margin-inline:0}
+#detail .dfoot .waDirect{margin:0}
+}
+.turnSyncMini.warn{color:#85540d}
+.turnSyncMini.late,#sync.late,.timePanel .syncAlert{background:#fff0df;color:#913812;border-radius:6px}
+.turnSyncMini{white-space:normal;line-height:1.55;min-height:21px;text-align:left;font-variant-numeric:tabular-nums}
+.turnSyncMini.late{padding-inline:5px;font-weight:650}
+.timePanel{margin:10px 0}
+.timePanel .syncAlert,.leftQueue{padding:8px 10px}
+.leftQueue{background:#fff4df;color:#85540d;font-size:12px}
+.timePanel .facts{grid-template-columns:max-content 1fr;font-variant-numeric:tabular-nums;gap:6px 12px}
+.timePanel small{color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:860px){
+ .browse.bar{padding-inline:10px;gap:4px}
+ .browse .turnSyncMini{font-size:11px;min-height:28px;line-height:1.2;flex-shrink:1}
+ .browse>button:first-child,.browse>.line{flex:none}
+ .heading>div:first-child{min-width:0}
+}
+
+/* Six familiar destinations in the iPhone home-screen workspace. */
+#teamTabs,#teamConnection[hidden],#teamTabs[hidden]{display:none}
+#teamConnection{position:sticky;top:0;z-index:12;background:#fff0d9;color:#723400;padding:8px 14px;font-size:13px;line-height:1.55}
+#teamConnection button{font:inherit;color:inherit;font-weight:650;text-decoration:underline;padding-inline:8px}
+@media screen and (max-width:860px){
+ body{--teamTabsHeight:calc(58px + env(safe-area-inset-bottom,0px))}
+ body:not(.wide) main{padding-bottom:calc(var(--teamTabsHeight) + 22px)}
+ body:not(.wide):not(.menuOpen) #teamTabs:not([hidden]){
+  position:fixed;z-index:9;bottom:0;left:0;right:0;height:var(--teamTabsHeight);
+  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;
+  padding:3px max(4px,env(safe-area-inset-right)) env(safe-area-inset-bottom,0px) max(4px,env(safe-area-inset-left));
+  background:#fff;border-top:1px solid #d6e3e3;box-shadow:0 -3px 14px #182e3510
+ }
+ #teamTabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0;
+  border:none;border-radius:10px;background:none;color:#4d6268;min-width:0;font:600 11px/1.3 system-ui;white-space:nowrap}
+ #teamTabs .ico{width:22px;height:22px}
+ #teamTabs button[aria-current=page],#teamTabs button:active{background:#e4f5f0;color:#066a58}
+ body:not(.wide) #toast{bottom:calc(var(--teamTabsHeight) + 12px)}
+ #teamConnection{top:calc(58px + env(safe-area-inset-top,0px))}
+}
+@media print{#teamConnection,#teamTabs{display:none!important}}
+
+/* 最新消息。消息页在宽屏也只显示一栏，点开后沿用原对话抽屉。 */
+body:not(.wide) #fmList+#detail{display:none}
+#fmList{max-width:780px;margin:auto;overflow-anchor:none}
+#fmList h1{font-size:22px}
+#fmList small,#fmRead{color:#586e77;font-size:12px}
+#fmList .turnSyncMini{margin-top:7px;padding:4px 0;min-height:24px}
+#fmList .turnSyncMini.late{padding:4px 7px}
+#fmRead{margin-top:4px}
+.fmModes{display:grid;grid-template-columns:repeat(3,1fr);padding:3px;background:#e3ebec;border-radius:12px;gap:2px;margin:12px 0}
+.fmModes button{font-size:14px;border:0;background:none;color:#41575c;min-height:39px;padding:5px}
+.fmModes button[aria-pressed=true]{background:white;box-shadow:0 1px 3px #17382f18;color:#056b5a;font-weight:650}
+.fmCard,.fmMore{width:100%;margin-bottom:10px;padding:13px 15px;min-height:44px}
+.fmCard{display:grid;grid-template-columns:minmax(0,1fr);text-align:left;gap:5px;overflow-wrap:anywhere;border-radius:14px}
+.fmCard .fmMeta,.fmLabel{display:flex;align-items:center;gap:7px;font-size:13px;color:#586d74}
+.fmMeta b{color:var(--ink);font-size:15px}
+.fmMeta time{margin-left:auto;white-space:nowrap}
+.fmModel{font-size:13px;color:#52656d}
+.fmModel:empty{display:none}
+.fmLabel{flex-wrap:wrap;margin-top:3px}
+.fmLabel strong{color:#006754}
+.fmCard.out strong{color:#315d98}
+.fmLabel em{font-style:normal;font-size:12px;border-radius:5px;background:#eff3f6;padding:2px 6px}
+.fmLabel .reply{color:#904707;background:#fff0d5}
+.fmLabel .locked{color:#983d29;background:#fff0ec}
+.fmText,.fmCard bdi{font-size:16px;line-height:1.55;white-space:pre-wrap}
+.fmCard bdi{border-top:1px solid #edf1f2;padding-top:6px;color:#47616b;font-size:15px;text-align:start}
+.fmFocus .bubble{outline:2px solid #199d87;outline-offset:2px}

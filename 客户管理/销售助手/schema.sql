@@ -1,0 +1,16 @@
+CREATE TABLE IF NOT EXISTS conversations(id TEXT PRIMARY KEY,name TEXT,lang TEXT,owner TEXT,mode TEXT,channel TEXT,version INTEGER DEFAULT 0,updated REAL,last_in REAL DEFAULT 0,optout INTEGER DEFAULT 0,intent TEXT,needs TEXT DEFAULT '{}',country TEXT DEFAULT '',tz TEXT DEFAULT '',consent INTEGER DEFAULT 0,batch TEXT DEFAULT '');
+CREATE TABLE IF NOT EXISTS messages(id TEXT PRIMARY KEY,cid TEXT,side TEXT,original TEXT,zh TEXT,at REAL,status TEXT,kind TEXT,source TEXT,batch TEXT DEFAULT '');
+CREATE INDEX IF NOT EXISTS timeline ON messages(cid,at);
+CREATE TABLE IF NOT EXISTS tasks(cid TEXT PRIMARY KEY,priority TEXT,reason TEXT,status TEXT,next TEXT,due REAL,assignee TEXT,evidence TEXT,summary TEXT,shared INTEGER,origin TEXT,raised REAL,updated REAL,escalated INTEGER DEFAULT 0);
+CREATE TABLE IF NOT EXISTS audit(seq INTEGER PRIMARY KEY AUTOINCREMENT,at REAL,actor TEXT,op TEXT,cid TEXT,detail TEXT);
+CREATE TABLE IF NOT EXISTS options(k TEXT PRIMARY KEY,v TEXT);
+INSERT OR IGNORE INTO options VALUES('paused','1');
+CREATE TABLE IF NOT EXISTS seen(channel TEXT,account TEXT,mid TEXT,kind TEXT,at REAL,PRIMARY KEY(channel,account,mid,kind));
+CREATE TABLE IF NOT EXISTS work(cid TEXT PRIMARY KEY,first REAL,due REAL,version INTEGER);
+CREATE TABLE IF NOT EXISTS analysis(mid TEXT PRIMARY KEY,state TEXT,attempt INTEGER,next REAL,done REAL);
+CREATE TABLE IF NOT EXISTS changes(cid TEXT,mid TEXT,vehicle TEXT,k TEXT,v TEXT,at REAL,confirmed INTEGER DEFAULT 0,PRIMARY KEY(cid,mid,vehicle,k));
+CREATE TABLE IF NOT EXISTS drafts(id TEXT PRIMARY KEY,cid TEXT,version INTEGER,zh TEXT,"foreign" TEXT,approved INTEGER,quote INTEGER,sku TEXT,currency TEXT,scope TEXT,terms TEXT,valid REAL,approver TEXT,status TEXT,actual TEXT,at REAL,origin TEXT);
+CREATE TABLE IF NOT EXISTS outbox(did TEXT PRIMARY KEY,cid TEXT,version INTEGER,status TEXT,at REAL,mid TEXT UNIQUE);
+CREATE TABLE IF NOT EXISTS memo(k TEXT PRIMARY KEY,zh TEXT);
+CREATE TABLE IF NOT EXISTS usage(mid TEXT PRIMARY KEY,cid TEXT,at REAL,hit INTEGER,provider TEXT);
+PRAGMA user_version=1;

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; media-src blob:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>WhatsApp 接入测试 · ZCZ Motors</title>
+  <link rel="stylesheet" href="/pilot.css">
+  <script src="/pilot.js" defer></script>
+</head>
+<body><p>演示用虚构号码，外部接入已禁用，请勿填写凭据。</p>
+  <header><div class="wrap bar">
+    <div class="brand"><b>ZCZ</b><span>销售助手</span><span class="tag">仅限本机</span></div>
+    <a href="http://127.0.0.1:18769/" rel="noreferrer" target="_blank">打开销售工作台 ↗</a>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1>WhatsApp 接入测试</h1><p>YCloud · 业务号 +64 210 000 6501 · 测试号 +64 21 000 5701</p></div>
+      <div class="updated"><span id="live">正在读取本机状态</span><button id="refresh" type="button" class="plain">刷新</button></div>
+    </div>
+    <div id="alert" role="alert" hidden></div>
+    <section class="proof" aria-live="polite">
+      <strong id="outcome">业务号尚未核验</strong>
+      <p id="evidence">本页只记录这一轮测试的真实消息与回执。</p>
+      <small id="expiry">临时地址有效期两小时，重启后需要更新。</small>
+    </section>
+    <section class="strip" aria-label="连接状态">
+      <div><span>公网回调通道</span><strong id="transport">待检查</strong><small id="checked">尚无检查记录</small></div>
+      <div><span>YCloud 业务账号</span><strong id="verified">待检查</strong><small id="verifiedAt">核对号码归属和账号状态</small></div>
+      <div><span>测试号来信</span><strong id="inbound">待检查</strong><small>只统计已验签的实时来信</small></div>
+      <div><span>本机同步用时</span><strong id="latency">待实测</strong><small id="goal">最近一条来信 · 目标 60 秒内</small></div>
+    </section>
+    <div class="grid">
+      <div class="stack">
+        <section>
+          <h2><span>1</span> 核验业务号</h2>
+          <p>打开 <a href="https://crm.example.invalid" target="_blank" rel="noreferrer">YCloud 密钥页 ↗</a>，在 Default key 旁点 Look，复制到下方。按 ZCZ Motors 账号和原号逐项核验，不开通知、不发消息。</p>
+          <form id="credentials" autocomplete="off" method="post">
+            <label for="key">YCloud API Key</label>
+            <input id="key" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="8192" placeholder="输入账号的 API Key">
+            <details><summary>已手动配置回调时使用</summary>
+            <label for="secret">Webhook 签名密钥（可选）</label>
+            <input id="secret" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="8192" placeholder="仅手动配置时填写"></details>
+            <div class="line"><button type="submit" class="primary" id="connect">只核验业务号</button><button type="button" class="primary" hidden id="recheck">重新核验业务号</button><button id="disconnect" type="button">停止并断开</button></div>
+          </form>
+          <small>提交即清空输入框。凭据只在本机服务内存中保留，断开后清除。请勿让浏览器保存密钥。</small>
+        </section>
+        <section>
+          <h2><span>2</span> 临时接收通知</h2>
+          <p id="subscription">尚未开启</p>
+          <small id="diagnostics" hidden></small>
+          <label class="confirm"><input type="checkbox" id="scope"><span>同意本轮将业务号全部新来信、回执和手机外发回显经 Cloudflare 送到这台 Mac。仅将 021 000 5701 的测试记录写入独立测试库。其他消息不写入测试库，不改原聊天或 CRM 历史。</span></label>
+          <button type="button" class="primary" id="subscribe" disabled>开启本轮通知</button>
+          <p>点击「停止并断开」会停用本轮自动创建的通知。若电脑断电或失联，请在 <a href="https://crm.example.invalid" target="_blank" rel="noreferrer">YCloud Webhooks ↗</a> 停用对应 ZCZ pilot 5701 端点。</p>
+          <details><summary>查看临时接收地址</summary><div class="line"><input id="url" aria-label="公网回调地址" readonly placeholder="等待公网回调地址"><button id="copy" type="button" disabled>复制</button></div></details>
+        </section>
+      </div>
+      <section class="send">
+        <h2><span>3</span> 测试双向收发</h2>
+        <p>通知开启后，请用 021 000 5701 向 +64 210 000 6501 发一条测试文字，再查看下方的来信记录。</p>
+        <div class="route"><div>业务号<b>+64 210 000 6501</b></div><div class="arrow">→</div><div>唯一收件号<b>+64 21 000 5701</b></div></div>
+        <div class="notice"><b>只在确认免费时试发</b><p>费用需按当前账户核实。先核对 YCloud 用量与 24 小时回复窗口。下方剩余次数仅指本机试发上限。收费或费用不明时，请先通知 Frank，等他同意。<a href="https://www.ycloud.com/pricing" target="_blank" rel="noreferrer">查看官方费率 ↗</a></p></div>
+        <label class="confirm"><input type="checkbox" id="budget"><span>我已确认本次测试在免费额度内</span></label>
+        <div class="actions">
+          <button data-kind="text" disabled><span>发送测试文字</span><small>ZCZ CRM · text test</small></button>
+          <button data-kind="image" disabled><span>发送测试图片</span><small>ZCZ CRM · image test</small></button>
+          <button data-kind="video" disabled><span>发送测试视频</span><small>ZCZ CRM · video test</small></button>
+        </div>
+        <p id="gate">等待核验。</p>
+        <small>每种内容本轮限一次，附带本轮编号。仅限收到来信后的 24 小时内，滚动 24 小时最多尝试 10 次。结果不明时请核对平台记录，勿重复点击。</small>
+      </section>
+    </div>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <section class="history">
+      <div class="historyHead"><h2>测试记录</h2><small>仅本轮 · 本机时间 · 每 4 秒刷新</small></div>
+      <div class="metrics">
+        <span>实时来信 <b id="count-inbound">—</b></span><span>App 回显 <b id="count-echo">—</b></span>
+        <span>状态回执 <b id="count-receipt">—</b></span><span>本轮试发 <b id="count-attempts">—</b></span>
+        <span>24 小时剩余次数 <b id="remaining">—</b></span>
+        <span>超出 60 秒 <b id="late">—</b></span>
+      </div>
+      <div id="preview" hidden><div class="line"><b>测试号发来的附件</b><button type="button" id="hide">关闭预览</button></div>
+        <div id="asset"></div><p id="caption" dir="auto"></p></div>
+      <div class="table"><table>
+        <thead><tr><th>来源</th><th>类型</th><th>消息或提交时间</th><th>本机收到</th><th>当前状态</th><th>平台发出</th><th>状态发生</th><th>来信用时</th><th>附件</th></tr></thead>
+        <tbody id="events"></tbody>
+      </table></div>
+      <p class="empty" id="empty">等待测试记录</p>
+      <small>图片和视频需点开校验后才能确认文件可用。平台受理后，须等对应回执才可确认发出、送达或已读。同步用时按平台来信时间到本机记录时间计算，不代表手机显示或回复速度。</small>
+    </section>
+  </main>
+</body>
+</html>

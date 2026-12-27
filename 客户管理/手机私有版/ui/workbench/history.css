@@ -1,0 +1,15 @@
+.historyFiles{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:3px 0 7px}
+.historyFiles:last-child{margin-bottom:0}
+.historyFiles .historyOpen{display:inline-flex;align-items:center;gap:8px;background:#fff;color:#096753;border:1px solid #bad9d3;padding:10px 12px;border-radius:9px;font-weight:600;min-height:42px}
+.historyOpen small{font-size:12px;color:#51726d;font-weight:400}
+.historyFiles .historyMissing{font-size:13px;font-weight:550;color:#8a561d;background:#fff5df;border-radius:6px;padding:5px 9px}
+#historyPreview{width:min(94vw,850px);max-height:94dvh;border-radius:14px;padding:0;background:#122329;color:white;overflow:auto}
+#historyPreview::backdrop{background:rgba(7,18,22,.76)}
+.historyTop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px}
+.historyTop button{background:#2c4349;color:white;border:1px solid #577279;min-height:38px}
+.historyStage{display:grid;place-items:center}
+.historyStage img,.historyStage video{width:100%;max-height:calc(91dvh - 78px);object-fit:contain;background:#0b1317}
+#historyStatus:not(:empty){padding:14px 18px 26px;font-size:14px;color:#dae9eb;text-align:center}
+.historyFiles .historyOpen:has(img){display:grid;grid-template-columns:1fr auto;text-align:left;padding:5px 5px 7px;gap:5px;font-size:13px}
+.historyFiles .historyOpen img{grid-column:1/-1;display:block;width:min(155px,42vw);height:116px;object-fit:contain;background:#edf2f2;border-radius:6px}
+.historyFiles .historyOpen:has(img) small{padding-right:3px;font-size:11px}

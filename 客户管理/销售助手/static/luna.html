@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>双向翻译试用 · ZCZ Motors</title>
+  <link rel="stylesheet" href="/luna.css">
+  <script src="/luna.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap split">
+    <div class="row brand"><b>ZCZ</b><strong>销售助手</strong><span class="tag">仅限本机</span></div>
+    <button id="settingsButton" aria-expanded="false" aria-controls="settings">翻译设置</button>
+  </div>
+</header>
+<main class="wrap">
+  <div class="split intro">
+    <div>
+      <h1>WhatsApp 双向翻译</h1>
+      <p>只用虚构样例，模拟发送不会联系客户。模型试用仅限预先核准的测试句，请勿输入真实资料。</p>
+    </div>
+    <div class="status">
+      <b id="mode">正在连接本机…</b>
+      <p id="modelStatus">已指定 GPT-6 Luna · 尚未验证</p>
+    </div>
+  </div>
+  <section id="settings" aria-labelledby="settingsTitle" hidden>
+    <div class="split"><h2 id="settingsTitle">翻译设置</h2><button id="toggle" disabled>暂停翻译</button></div>
+    <div class="fields">
+      <div><label for="engine">试用方式</label><select id="engine" disabled></select></div>
+      <div><span class="label">指定模型</span><strong id="model">GPT-6 Luna</strong></div>
+      <div><span class="label">真实模型测试</span><strong id="verified">未验证</strong></div>
+    </div>
+    <div class="split"><p id="detail"></p><button id="probe" disabled>查看连接验证结果</button><button id="retest" disabled hidden>重新试译两句 · 使用订阅额度</button></div>
+    <small>不使用 YCloud 翻译，未开启付费接口或真实客户翻译。<span id="cost">模型费用未知。</span></small>
+  </section>
+  <div class="split" id="problem" role="alert" hidden>
+    <span id="error"></span>
+    <button id="refresh">刷新状态</button>
+  </div>
+  <div class="columns">
+    <section class="inbox" aria-labelledby="inboxTitle">
+      <div class="split">
+        <h2 id="inboxTitle">测试会话</h2>
+        <select id="contact" aria-label="测试会话" disabled></select>
+      </div>
+      <div class="example">
+        <div class="split"><label for="incoming">模拟来信</label><button type="button" id="seatIn" class="link">试问座位数</button><button id="fillIn" class="link">填入英文示例</button></div>
+        <textarea id="incoming" rows="2" maxlength="800" autocapitalize="off" dir="auto" placeholder="输入虚构客户的询盘"></textarea>
+        <div class="split">
+          <span id="sourceHint">原文和中文一起显示</span>
+          <button id="add" class="secondary" disabled>模拟来信</button>
+        </div>
+      </div>
+      <div class="split line"><h3>对话记录</h3><span id="counter">已模拟发送 0 条</span></div>
+      <div id="thread" role="log" aria-label="原文和译文" aria-live="polite"></div>
+    </section>
+    <section class="composer" aria-labelledby="composeTitle">
+      <div class="split">
+        <h2 id="composeTitle">中文回复</h2>
+        <div class="row"><label for="language">客户语言</label><select id="language" disabled></select></div>
+      </div>
+      <div class="split line"><label for="draft">中文原稿</label><button type="button" id="seatOut" class="link">试译含司机</button><button id="fillOut" class="link">填入报价示例</button></div>
+      <textarea id="draft" rows="3" maxlength="800" placeholder="写下你想对客户说的原话"></textarea>
+      <div class="split">
+        <span id="recipient"></span>
+        <button class="primary" id="translate" disabled>翻译预览</button>
+      </div>
+      <div class="split line"><label for="foreign">外语正文 · 可修改</label><span id="previewStatus">待预览</span></div>
+      <textarea id="foreign" rows="4" maxlength="2000" dir="auto" disabled placeholder="预览后可在这里修改译文"></textarea>
+      <button id="restore" class="link" hidden>恢复原译文</button>
+      <div id="review" role="status" hidden></div>
+      <p id="guide" role="status">核对金额、币种、交期及费用范围后再确认。</p>
+      <button class="primary wide" id="send" disabled>确认模拟发送</button>
+    </section>
+  </div>
+</main>
+</body>
+</html>

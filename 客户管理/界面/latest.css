@@ -1,0 +1,33 @@
+.feedTitle{flex-wrap:wrap;gap:8px}
+.feedSync{text-align:right}
+.feedSync button{color:var(--green);background:var(--tint);border:none;font-weight:550}
+.feedSync button.warn{background:#fff3dd;color:#844d08}
+.feedTabs{display:flex;align-items:center;gap:6px;padding:13px 17px;flex-wrap:wrap}
+.feedTabs button{color:#48636e;border-color:transparent;padding:7px 11px}
+.feedTabs button[aria-pressed=true]{background:var(--tint);color:var(--green);font-weight:650}
+.feedTabs button b{font-size:12px}
+.feedTabs small{margin-left:auto}
+.feedRow{display:grid;grid-template-columns:minmax(148px,21%) minmax(0,1fr) minmax(110px,14%) 16px;gap:18px;width:100%;text-align:left;border:none;border-top:1px solid var(--line);border-radius:0;padding:15px 20px}
+.feedRow:focus-visible{outline-offset:-3px}
+.feedRow:hover{background:#f3faf8}
+.feedRow .ico{color:#93a5ae}
+.feedPerson,.feedWords,.feedWhen{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.feedPerson small,.feedZh,.feedRaw{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.feedPerson .flag{margin-right:3px}
+.feedSpeaker{font-size:12px;font-weight:650;color:var(--green)}
+.feedSpeaker.out{color:#3969a3}
+.feedZh{font-size:15px;font-weight:550;white-space:pre-line}
+.feedRaw{color:#526d78;font-size:13px;text-align:start;white-space:pre-line}
+.feedWhen{justify-items:end;font-size:13px;gap:8px}
+.feedWhen .pill{max-width:100%;white-space:normal;text-align:right}
+.feedMore{margin:14px auto;display:flex;color:var(--green)}
+body:not(.wide) #detail.feedDetail{display:none}
+.feedTarget .bubble{outline:2px solid #2ea189;outline-offset:2px}
+@media(max-width:760px){
+ .feedTabs{gap:3px;padding:10px}.feedTabs button{padding:6px;font-size:13px}
+ .feedTabs small{width:100%;margin:4px 6px 0}
+ .feedSync{text-align:left}
+ .feedRow{grid-template-columns:1fr auto;gap:9px;padding:13px}
+ .feedRow>.ico{display:none}.feedWords{grid-area:2/1/3/3}
+ .feedWhen{grid-area:1/2;gap:3px}.feedWhen .pill{font-size:11px}
+}

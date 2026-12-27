@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZCZ Motors · 正式客户回复</title>
+<style nonce="__NONCE__">
+*{box-sizing:border-box}body{background:#f1f6f5;color:#183732;font:16px/1.55 system-ui,sans-serif;margin:0}main{width:min(680px,94%);margin:28px auto}header,.line{display:flex;justify-content:space-between;align-items:center;gap:10px}header{padding:0 2px;color:#30655d;font-weight:650;font-size:14px}section{margin:14px 0;background:white;border:1px solid #d8e3df;padding:clamp(16px,4vw,28px);border-radius:16px}h1,h2{font-size:22px;margin:0}h2{font-size:17px}p{margin:10px 0}p,small{color:#506b65}#state{color:#864611;background:#fff2df;padding:4px 12px;border-radius:18px;font-size:14px}#state.on{color:#065e4b;background:#dff6ea}#remaining{font-weight:650;color:#065e4b}#notice{overflow-wrap:anywhere;margin-bottom:0}button,input{font:inherit}label{display:block;margin:16px 0 6px;font-weight:600}input:not([type=checkbox]){width:100%;border:1px solid #a2bfb7;border-radius:9px;padding:10px 12px}input[type=checkbox]{accent-color:#046855;width:19px;height:19px;flex:none;margin:2px 0}button{background:#006652;color:white;border:none;border-radius:9px;padding:11px 18px;font-weight:600;margin-top:16px;cursor:pointer}button:disabled{background:#dce7e3;color:#567069;cursor:default}a{color:#036b60}#disable{background:#8d3d29}#disable:disabled{opacity:.55}.check{display:flex;gap:10px;font-weight:400;font-size:15px}#warning{color:#8a4015}small{display:block;margin-top:7px}
+</style>
+<main>
+<header><span>ZCZ MOTORS</span><span>仅限本机 · 正式业务号 6501</span></header>
+<section>
+<div class="line"><h1>WhatsApp 客户回复</h1><strong id="state" role="status">正在检查</strong></div>
+<p id="remaining"></p>
+<p id="notice"></p>
+<p id="warning" role="alert"></p>
+<button id="disable" hidden>停止自动发送</button>
+</section>
+<section id="setup">
+<h2>开启团队直发</h2>
+<p>开启时不会发消息，也不会补发旧队列。只有 Frank、Henry、Derek 此后在当前客户点「代我回复」的新交办才进入直发流程。当前支持手机和团队网页提交的文字、语音转文字。附件请先遮挡车牌，再用 WhatsApp Business 发送。</p>
+<label for="key">1　粘贴 YCloud API Key</label>
+<input id="key" type="password" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" maxlength="8192" placeholder="仅在这台 Mac 上输入">
+<small>打开 <a href="https://www.ycloud.com/console/#/app/developers/apikey" target="_blank" rel="noopener noreferrer">YCloud 密钥页 ↗</a>，点 Default key 旁的 Look 并复制。密钥只存于本次服务内存，勿保存到浏览器或发给他人。</small>
+<label for="limit">2　填写已核实的本月剩余免费服务消息条数</label>
+<input id="limit" type="number" inputmode="numeric" min="1" max="1000" step="1" placeholder="1 至 1000 条" autocomplete="off">
+<small>先在 YCloud 账号查看当月用量，填可供本机使用的免费余额。其他渠道也在使用时，请扣除留给它们的额度。无法确定时先不要开启。</small>
+<label class="check"><input id="confirm" type="checkbox" autocomplete="off"><span>已核实上述免费额度，仅在客户最后来信后 24 小时内使用免费回复，不使用付费模板或付费额度。</span></label>
+<button id="activate" disabled>核验业务号并开启直发</button>
+</section>
+<small>缺少密钥或超过 24 小时窗口时，点「代我回复」提交中文。在「交办」里找到「待手动发送」，复制已核准的译文，到 WhatsApp Business 手动回复。排队中表示尚未发出，发送结果不明时请先核对原对话，避免重复发送。</small>
+</main>
+<script nonce="__NONCE__">
+'use strict';
+const el=id=>document.getElementById(id),key=el('key'),limit=el('limit'),confirmBox=el('confirm');
+let busy=false,version=0,state=null;
+function buttons(){
+ const enabled=state?.enabled===true;
+ el('setup').hidden=enabled;
+ el('disable').hidden=!enabled;
+ el('disable').disabled=busy;
+ el('activate').disabled=busy||!state||enabled||!confirmBox.checked||!key.value.trim()||!/^(?:[1-9][0-9]{0,2}|1000)$/.test(limit.value);
+}
+function render(){
+ const active=state?.enabled&&state.ready;
+ el('state').textContent=!state?'连接待核':active?'已开启':state.enabled?'已授权，等待就绪':'未开启';
+ el('state').className=active?'on':'';
+ el('notice').textContent=state?.notice||'';
+ el('remaining').textContent=state?.enabled?'本机剩余额度 '+state.remaining+' 条':'';
+ buttons();
+}
+async function request(path,body){
+ if(busy)return;
+ const mine=++version;
+ busy=!!body;
+ buttons();
+ try{
+  const headers={'X-ZCZ-CSRF':'__CSRF__'};
+  const init={headers,credentials:'omit',redirect:'error',cache:'no-store'};
+  if(body){init.method='POST'; headers['Content-Type']='application/json';init.body=JSON.stringify(body)}
+  const res=await fetch(path,init);
+  if(!res.ok)throw Error();
+  const result=await res.json();
+  if(mine!==version)return;
+  state=result;
+  if(body)el('warning').textContent='';
+ }catch{
+  if(mine!==version)return;
+  state=null;
+  el('warning').textContent=body?'操作结果待核。请查看上方最新状态，切勿重复提交。':'未能核对当前状态，请刷新本页。';
+ }finally{if(mine===version){busy=false;render()}}
+}
+function clearFields(){key.value='';limit.value='';confirmBox.checked=false}
+el('activate').onclick=()=>{
+ if(el('activate').disabled)return;
+ const body={key:key.value.trim(),limit:Number(limit.value),confirmed:confirmBox.checked};
+ clearFields();request('/activate',body);
+};
+el('disable').onclick=()=>request('/disable',{});
+for(const field of [key,limit,confirmBox])field.oninput=buttons;
+window.addEventListener('pagehide',clearFields);
+clearFields();request('/state');setInterval(()=>request('/state'),4000);
+</script>
+</html>

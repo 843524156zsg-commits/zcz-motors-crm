@@ -1,0 +1,105 @@
+body:not(.wide) #personalList+#detail{display:none}
+#personalList{max-width:1220px;margin:auto}
+.workHeading,.workHint,.workPick,.workLegend,.personalName,.personalMeta{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.workHeading .btns button,.workPick button{font-size:13px;padding:7px 10px}
+.workHint{margin:5px 0 13px;column-gap:14px}
+.workHint .turnSyncMini{margin:0}
+.workPick{margin:0 0 11px;padding:9px 12px;background:#e4f4ef;color:#155f54;border-radius:9px}
+.workPick small{color:#38665f}
+.workPick button[aria-pressed=true]{color:var(--green);border-color:var(--green)}
+.workScopes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.workScopes button{display:flex;justify-content:flex-start;align-items:baseline;gap:7px;font-weight:600;padding:12px 14px;border:1px solid #dde6ea;color:#314952}
+.workScopes small{font-weight:400;color:inherit}
+.workScopes span{margin-left:auto;font-size:13px}
+.workScopes button[aria-pressed=true]{background:#115b50;border-color:#115b50;color:#fff}
+.workFilters{display:flex;gap:6px;flex-wrap:wrap;padding:10px 13px}
+.workFilters button{border:0;gap:6px;padding:8px 12px;color:#526874}
+.workFilters button[aria-pressed=true]{color:#076653;background:var(--tint);font-weight:650}
+.workFilters b{font-size:13px}
+.workLegend{padding:8px 19px;background:#f7f9fa;border-block:1px solid #e8edef;color:#637782;font-size:12px;justify-content:space-between}
+.personalRow{display:grid;grid-template-columns:minmax(180px,24%) minmax(0,1fr) 18px;border:0;border-bottom:1px solid #e9eef0;padding:17px 20px;gap:20px;width:100%;text-align:left;border-radius:0;align-items:start}
+.personalRow:last-child{border-bottom:0}
+.personalRow>.ico{color:#879aa2;align-self:center}
+.personalWho,.personalWords{display:grid;gap:4px;overflow-wrap:anywhere;min-width:0}
+.personalWho strong{font-weight:550}
+.personalName{color:#526874;font-size:12px;gap:6px}
+.personalName b{color:#192e38;font-size:15px;letter-spacing:.1px}
+.personalZh,.personalWords bdi,.workNeed{white-space:pre-line;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.personalZh{font-size:15px;font-weight:550}
+.personalWords bdi{color:#486572;font-size:14px;text-align:start}
+.personalMeta{gap:6px;margin-bottom:3px}
+.personalMeta time{font-size:12px;color:#536a76;margin-left:auto}
+.personalMeta .pill{white-space:normal;text-align:start}
+.personalMeta .workKey{color:#067663;font-weight:600}
+.workNeed{font-size:13px;color:#5b6d78;margin-top:4px;-webkit-line-clamp:2}
+.workNeed b{font-size:12px;color:#19685e;margin-right:3px}
+.workMore{width:100%;border:0;padding:16px;color:var(--green)}
+.workTranslation{padding:8px 10px;margin-top:8px;background:#e5f5ef;color:#145c4b;font-size:13px;line-height:1.55;border-radius:7px}
+@media(max-width:960px){
+ .workScopes button{gap:5px;flex-wrap:wrap;padding:10px}
+ .workScopes small{order:2;width:100%;text-align:left}
+ .personalRow{gap:10px;padding:14px 13px}
+ .workFilters button{font-size:13px;padding:7px 8px}
+}
+@media(max-width:680px){
+ .workHeading h1{font-size:20px}
+ .workHeading .btns button,.workPick button{min-height:36px;padding:6px}
+ .workHint{gap:3px;margin:4px 0 10px}
+ .workPick{gap:5px;padding:9px;font-size:13px}
+ .workScopes{gap:4px;margin-bottom:9px}
+ .workScopes button{padding:7px 1px;font-size:13px;gap:1px;flex-direction:column;align-items:center;justify-content:center;line-height:1.45}
+ .workScopes span{margin:0;font-size:12px}
+ .workScopes small{order:0;width:auto;font-size:11px}
+ .workFilters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:6px}
+ .workFilters button,.workFilters b{font-size:12px;padding-inline:1px;gap:3px;min-height:36px}
+ .workFilters b{min-height:0}
+ .workLegend{padding:6px 10px;gap:3px;font-size:11px}
+ .personalRow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 12px}
+ .personalRow>.ico{display:none}
+ .personalWho{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:14px}
+ .personalWho small{order:1;margin-left:auto}
+ .personalWho strong{order:2;width:100%}
+ .personalZh{font-size:16px}.personalWords bdi{font-size:15px}
+ .workNeed{margin-top:2px}
+}
+@media screen and (max-width:860px){
+ body:not(.wide):not(.menuOpen) #teamTabs[data-personal=true]:not([hidden]){grid-template-columns:repeat(7,minmax(0,1fr))}
+}
+@media screen and (max-width:360px){
+ .workFilters button,.workFilters b,#teamTabs[data-personal=true] button{font-size:11px}
+ .workScopes button,.workPick button{font-size:12px}
+}
+/* 完整号码是当前联系人标识。保留代号，以区分同尾号档案。 */
+.contactNumber{direction:ltr;unicode-bidi:isolate;display:inline-block;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:0;user-select:text}
+.contactCode,.listrow .who .contactCode,#aqOverview .contactCode,.feedPerson b .contactCode{display:inline-block;margin:0 0 0 .5em;color:#59717a;font-weight:450;font-size:12px;white-space:nowrap;letter-spacing:0}
+.listrow,.listhead{grid-template-columns:166px minmax(0,1fr) 88px 15px;gap:8px}
+.listrow .who b{font-size:14px;min-width:0}
+.listrow .who .contactCode{display:block;margin-left:0}
+.listrow .who{align-items:flex-start}
+.listrow .who .priority{margin-top:1px;flex:none}
+.dhead h2{overflow-wrap:anywhere}
+.dhead>.bar{flex-wrap:wrap;gap:4px}
+.dhead>.bar>.btns{margin-left:auto}
+.dhead>.bar>.line,.dhead .line,.fmCard .fmMeta{flex-wrap:wrap}
+.fmCard .fmMeta{row-gap:3px}
+.fmCard .fmMeta span.clip{flex:1 1 4em}
+.aqWho .contactNumber,.lane .contactNumber{font-size:14px}
+@media(max-width:1120px){
+ .listrow,.listhead{grid-template-columns:153px minmax(0,1fr) 76px 12px;gap:5px}
+ .listrow .who b{font-size:13px}
+}
+@media(max-width:640px),(min-width:861px) and (max-width:990px){
+ .listhead{display:none}
+ .listrow{grid-template-columns:minmax(0,1fr) 87px;gap:5px 10px;padding:12px}
+ .listrow>.ico{display:none}
+ .listrow>div:first-child{grid-row:1;grid-column:1}
+ .listrow>div:nth-child(2){grid-row:2;grid-column:1/-1}
+ .listrow>.edge{grid-column:2;grid-row:1}
+ .listrow .who{align-items:center;gap:5px;flex-wrap:wrap}
+ .listrow .who .contactCode{display:inline-block;margin-left:.5em}
+ .listrow .who b,.dhead .contactNumber{font-size:15px}
+}
+@media(max-width:480px){
+ .dhead .contactCode{display:block;margin-left:0}
+ .dhead h2{font-size:15px}
+}
